@@ -74,13 +74,18 @@ tecnológicas capazes de auxiliar e otimizar o atendimento acadêmico,
 tanto do ponto de vista do usuário -- que passaria a ter respostas mais
 rápidas e disponíveis a qualquer horário -- quanto do ponto de vista da
 gestão do setor, que passaria a contar com dados objetivos sobre a
-demanda recebida. Assim, este trabalho tem como objetivo desenvolver um
-chatbot para atendimento da secretaria acadêmica do Instituto Federal de
-Santa Catarina (IFSC) -- Câmpus Garopaba, utilizando o framework Flask e
-técnicas de Processamento de Linguagem Natural, com a finalidade de
-automatizar respostas a dúvidas frequentes, facilitar o acesso às
-informações acadêmicas e suprir a ausência de métricas hoje existente no
-atendimento via WhatsApp.
+demanda recebida. Ao reduzir entraves burocráticos e agilizar o acesso a
+serviços críticos -- como justificativa de faltas, assistência estudantil,
+rematrícula e requerimentos --, a ferramenta atua também como instrumento
+de apoio às políticas de permanência e êxito do IFSC, ajudando a prevenir
+a evasão estudantil motivada por desinformação, demora no suporte ou
+perda de prazos acadêmicos. Assim, este trabalho tem como objetivo
+desenvolver um chatbot para atendimento da secretaria acadêmica do
+Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, utilizando
+o framework Flask e técnicas de Processamento de Linguagem Natural, com a
+finalidade de automatizar respostas a dúvidas frequentes, facilitar o
+acesso às informações acadêmicas e suprir a ausência de métricas hoje
+existente no atendimento via WhatsApp.
 
 \section{Objetivos}\label{sec:objetivos}
 
@@ -219,7 +224,7 @@ horários, disciplinas e demais serviços acadêmicos.
 Um exemplo particularmente relevante, por tratar-se do mesmo instituto
 proponente deste trabalho, é o de Santos et al. (2024), que apresentam um
 chatbot para atendimento da Secretaria Acadêmica do IFSC -- Câmpus
-Gaspar, construído com o framework Rasa e a abordagem de Linguagem
+Gaspar, construído com o framework Rasa \cite{bocklisch2017rasa} e a abordagem de Linguagem
 Simples. Os autores partiram da análise de conversas reais extraídas do
 WhatsApp do setor para identificar os tópicos mais recorrentes, chegando
 a um protótipo capaz de interpretar variações de linguagem natural em
@@ -1102,45 +1107,67 @@ estudantes do câmpus para analisar os indicadores consolidados no painel de con
 
 \section{Referências}
 
+\bibliographystyle{sbc}
+\begin{thebibliography}{99}
+
+\bibitem[Antico et~al. 2024]{antico2024}
 ANTICO, Chiara; GIORDANO, Stefano; KOYUTURK, Cansu; OGNIBENE, Dimitri.
 Unimib Assistant: designing a student-friendly RAG-based chatbot for all
 their needs. In: \textbf{Italian Workshop on Artificial Intelligence for
 Human Machine Interaction (AIxHMI 2024)}, Bolzano, 2024. arXiv:2411.19554.
-Disponível em: \url{https://arxiv.org/abs/2411.19554}. Acesso em: 12 out.
+Disponível em: \url{https://arxiv.org}. Acesso em: 12 out.
 2026.
 
+\bibitem[Balderas et~al. 2023]{balderas2023}
 BALDERAS, Antonio; GARCÍA-MENA, Roberto Fermín; HUERTA, Milagros; MORA,
 Néstor; DODERO, Juan Manuel. Chatbot for communicating with university
 students in emergency situation. \textbf{Heliyon}, v. 9, n. 9, e19517,
 2023. DOI: 10.1016/j.heliyon.2023.e19517.
 
-BRASIL. \textbf{Lei n\textsuperscript{o} 13.709, de 14 de agosto de 2018}. Lei Geral de Proteção de Dados Pessoais (LGPD). Diário Oficial da União, Brasília, DF, 15 ago. 2018. Disponível em: \url{https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm}. Acesso em: 16 nov. 2026.
+\bibitem[Bocklisch et~al. 2017]{bocklisch2017rasa}
+BOCKLISCH, Tom; FAULKNER, Joey; PAWLOWSKI, Nick; NICHOL, Alan. Rasa:
+Open Source Language Understanding and Dialogue Management. In:
+\textbf{NIPS Workshop on Conversational AI}, Long Beach, 2017.
+arXiv:1712.05181. Disponível em: \url{https://arxiv.org}.
+Acesso em: 27 nov. 2026.
 
+\bibitem[Brasil 2018]{brasil2018}
+BRASIL. \textbf{Lei n\textsuperscript{o} 13.709, de 14 de agosto de 2018}. Lei Geral de Proteção de Dados Pessoais (LGPD). Diário Oficial da União, Brasília, DF, 15 ago. 2018. Disponível em: \url{https://planalto.gov.br}. Acesso em: 16 nov. 2026.
+
+\bibitem[Filatro 2020]{filatro2020}
 FILATRO, Andrea Cristina. \textbf{Ciência de dados na educação}. São
 Paulo: Saraiva Uni, 2020.
 
+\bibitem[Flask 2026]{flask2026}
 FLASK. \textbf{Flask Documentation}. Pallets Projects. Disponível em:
-\url{https://flask.palletsprojects.com/}. Acesso em: 22 set. 2026.
+\url{https://palletsprojects.com}. Acesso em: 22 set. 2026.
 
+\bibitem[IBM 2026]{ibm2026}
 IBM. \textbf{O que é processamento de linguagem natural?}. Disponível em:
-\url{https://www.ibm.com/br-pt/think/topics/natural-language-processing}.
+\url{https://ibm.com}.
 Acesso em: 22 set. 2026.
 
+\bibitem[Santana et~al. 2021]{santana2021}
 SANTANA, Rafael; FERREIRA, Saulo; ROLIM, Vitor; MIRANDA, Péricles;
 NASCIMENTO, André; MELLO, Rafael Ferreira. A Chatbot to Support Basic
 Students Questions. In: \textbf{Proceedings of the IV Latin American
 Conference on Learning Analytics (LALA)}. CEUR Workshop Proceedings, Vol.
 3059, 2021.
 
+\bibitem[Santos et~al. 2024]{santos2024}
 SANTOS, João Gabriel Pozzobon dos; PAVARINI, Ariane Gentil da Silva;
 CHAGAS, Maykon; RAUTA, Caroline Reis Vieira Santos; INÁCIO, Andrei de
 Souza. Chatbot para Atendimento em uma Secretaria Acadêmica: Facilitando
 Comunicações por meio de Linguagem Simples. In: \textbf{Anais do XV
-Computer on the Beach}. Balneário Camboriú, SC, 2024. p. 368--373.
+Computer on the Beach}. Balneário Camboriú, SC, 2024. p. 369--373.
 
+\bibitem[Weizenbaum 1966]{weizenbaum1966}
 WEIZENBAUM, Joseph. ELIZA -- A computer program for the study of natural
 language communication between man and machine. \textbf{Communications of
 the ACM}, v. 9, n. 1, p. 36--45, 1966.
+
+\end{thebibliography}
+
 
 \end{multicols}
 
