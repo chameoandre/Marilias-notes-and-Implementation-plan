@@ -9,6 +9,7 @@
 \usepackage{url}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
+\usepackage{amsmath}
 
 \sloppy
 
@@ -26,12 +27,14 @@
 \maketitle
 
 \begin{abstract}
-Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 65.4\% overall accuracy (34/52), outperforming the keyword-only mode at 51.9\% (27/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring heavy language models.
+Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52) --- with 73.6\% macro precision and 65.6\% F1-score --- outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring heavy language models.
 \end{abstract}
 
+
 \begin{resumo}
-Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 65,4\% de acerto geral (34/52), superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 51,9\% (27/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir modelos de linguagem pesados.
+Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52) --- com precisão macro de 73,6\% e medida F1 de 65,6\% ---, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir modelos de linguagem pesados.
 \end{resumo}
+
 
 \begin{multicols}{2}
 
@@ -176,29 +179,90 @@ que possibilitam que os sistemas aprendam a partir de dados e interações,
 identificando palavras, interpretando contextos e reconhecendo intenções
 nas mensagens enviadas pelos usuários (IBM, 2026).
 
-Nesse contexto, o uso do PLN torna-se essencial para o desenvolvimento de
-chatbots como o proposto neste trabalho. Embora existam abordagens
-baseadas em aprendizado contínuo e modelos de linguagem de grande porte,
-este protótipo adota uma técnica clássica e leve de PLN para interpretar
-as dúvidas dos alunos e fornecer respostas de forma rápida e
-automatizada no âmbito da Secretaria Acadêmica do IFSC -- Câmpus
-Garopaba, contribuindo para a redução de demandas repetitivas e para a
-geração de dados sobre o atendimento -- algo inexistente no canal de
-WhatsApp atualmente utilizado.
+Para classificar a
+intenção de uma mensagem, existem três abordagens principais:
 
-Entre as técnicas clássicas de PLN para reconhecer a intenção de uma
-mensagem está a representação do texto por TF-IDF (\textit{Term
-Frequency--Inverse Document Frequency}), que atribui a cada termo um peso
-proporcional à sua frequência na mensagem e inversamente proporcional ao
-número de exemplos em que ele aparece, valorizando as palavras mais
-distintivas. Dois textos representados dessa forma podem ser comparados
-pela similaridade de cosseno, medida entre 0 e 1 que indica o quanto dois
-vetores apontam para a mesma direção, isto é, o quanto os textos
-compartilham termos relevantes. Combinadas, essas técnicas permitem
-classificar uma mensagem pela intenção do exemplo mais parecido, sem
-exigir grandes volumes de dados, treinamento contínuo nem recursos
-computacionais elevados -- o que as torna adequadas a um sistema leve
-como o proposto neste trabalho.
+\begin{itemize}
+  \item \textbf{Busca por palavras-chave:} procura termos exatos
+  previamente cadastrados na frase. Por exemplo, ao receber
+  ``preciso de diploma'', o sistema identifica a palavra ``diploma'' e
+  aciona a resposta correspondente, mas falha se o aluno escrever ``como
+  pego meu certificado de conclusão?''.
+
+  \item \textbf{Similaridade estatística (TF-IDF com cosseno):}
+  transforma as frases em listas de números que medem a importância de
+  cada palavra e calcula a semelhança com exemplos conhecidos. Assim,
+  mesmo sem palavras idênticas, entende que ``não pude ir à aula'' se
+  aproxima de ``faltei ontem''.
+
+  \item \textbf{Modelos de linguagem de grande porte (LLMs):} redes
+  neurais avançadas treinadas com bilhões de textos, capazes de
+  interpretar contextos complexos e gerar respostas livres — como
+  responder a uma dúvida longa misturando prazos de matrícula e regras de
+  estágio —, porém exigem maior poder computacional e controle para
+  evitar imprecisões.
+\end{itemize}
+
+Neste trabalho, adotou-se a abordagem de \textbf{similaridade com TF-IDF
+e cosseno} (apoiada por palavras-chave como contingência), pois ela
+equilibra flexibilidade na compreensão de frases variadas com leveza
+computacional, dispensando grandes volumes de dados, treinamento
+contínuo ou servidores caros.
+
+Na prática, como o computador não lê palavras como uma pessoa, ele
+transforma cada frase em uma sequência ordenada de números chamada de
+\textbf{vetor} — uma ficha numérica em que cada posição guarda a nota de
+importância de uma palavra. Na técnica \textbf{TF-IDF} (\textit{Term
+Frequency--Inverse Document Frequency}), palavras muito comuns recebem
+notas baixas e palavras que definem o assunto recebem notas altas. O
+peso de uma palavra $t$ em uma frase $d$, dentro de uma base com $N$
+exemplos, é dado por:
+
+\begin{equation}
+\text{TF-IDF}(t, d) = \text{TF}(t, d) \times \left(\ln\frac{N}{\text{df}(t)} + 1\right)
+\end{equation}
+
+\noindent em que $\text{TF}(t, d)$ é a frequência da palavra na frase e
+$\text{df}(t)$ é o número de exemplos da base em que ela aparece. Com a
+mensagem do usuário ($\vec{u}$) e cada frase de exemplo ($\vec{v}$)
+convertidas em vetores, o sistema mede a semelhança entre eles pela
+\textbf{similaridade de cosseno}:
+
+\begin{equation}
+\text{sim}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \, \|\vec{v}\|}
+\end{equation}
+
+Esse cálculo gera uma pontuação de $0$ (nenhuma palavra importante em
+comum) até $1$ (frases com o mesmo sentido). Imagine uma base com apenas
+duas frases cadastradas ($N=2$) para justificativa de ausência:
+
+\begin{itemize}
+  \item \textbf{Exemplo 1 ($e_1$):} ``faltei ontem''
+  \item \textbf{Exemplo 2 ($e_2$):} ``como justificar falta''
+\end{itemize}
+
+Juntando as palavras desses exemplos, forma-se o dicionário de cinco
+posições do sistema: $[\text{faltei}, \text{ontem}, \text{como},
+\text{justificar}, \text{falta}]$. Como cada termo aparece em apenas um
+exemplo ($\text{df}=1$), todos recebem peso $1{,}69$. Assim, o sistema
+converte cada frase em um vetor de cinco números (preenchendo com $0$ as
+palavras ausentes):
+
+\begin{itemize}
+  \item \textbf{Vetor do Exemplo 1:} $\vec{e}_1 = (1{,}69;\; 1{,}69;\; 0;\; 0;\; 0)$
+  \item \textbf{Vetor do Exemplo 2:} $\vec{e}_2 = (0;\; 0;\; 1{,}69;\; 1{,}69;\; 1{,}69)$
+\end{itemize}
+
+Quando um estudante envia a mensagem $m = \text{``faltei ontem e quero
+justificar''}$, o sistema ignora termos fora do dicionário (``e'',
+``quero'') e monta o \textbf{vetor da mensagem}:
+$\vec{m} = (1{,}69;\; 1{,}69;\; 0;\; 1{,}69;\; 0)$. Ao comparar $\vec{m}$
+com os vetores da base pela fórmula de cosseno, a mensagem atinge
+semelhança de $\mathbf{0{,}82}$ com $\vec{e}_1$ e de $\mathbf{0{,}33}$
+com $\vec{e}_2$. Como $0{,}82$ é a maior pontuação e supera o limiar
+mínimo de segurança ($0{,}30$), o chatbot conclui que o aluno deseja
+justificar uma ausência.
+
 \subsection{Flask}\label{sec:flask}
 
 O Flask é um framework utilizado na linguagem Python para o
@@ -351,8 +415,7 @@ servidor, definiram-se os seguintes \textbf{Requisitos Funcionais (RF)} e
 
 \section{Metodologia}\label{sec:metodologia}
 
-Para o desenvolvimento deste trabalho, adotou-se uma abordagem de
-pesquisa aplicada, organizada em seis etapas sequenciais:
+Este trabalho caracteriza-se como uma pesquisa de natureza aplicada, voltada à resolução de um problema real da Secretaria Acadêmica do IFSC -- Câmpus Garopaba, e de caráter exploratório, ao investigar a viabilidade de uma arquitetura leve de chatbot no contexto educacional. Adota-se uma abordagem quantitativa e qualitativa, combinando métricas de desempenho e volume de atendimentos com a análise de erros e a percepção de uso no setor. Para tanto, empregaram-se como instrumentos a entrevista de levantamento de requisitos, um conjunto de 52 mensagens inéditas de teste, os registros do painel de controle e o parecer do servidor após a validação do protótipo, conduzidos ao longo de seis etapas sequenciais:
 
 \begin{itemize}
   \item \textbf{1. Pesquisa bibliográfica:} revisão de literatura sobre
@@ -531,29 +594,34 @@ de senhas. Todo o restante vem da biblioteca padrão do Python: o módulo
 exportação dos dados; e \texttt{unicodedata}, \texttt{re}, \texttt{math} e
 \texttt{collections}, para o tratamento de texto e o cálculo do classificador
 de intenções. O \textit{front-end} foi escrito em HTML, CSS e JavaScript puros,
-sem \textit{frameworks} nem bibliotecas externas, usando a função
+sem frameworks nem bibliotecas externas, usando a função
 \texttt{fetch} do navegador para trocar mensagens em formato JSON com o
 servidor. Essa escolha mantém o sistema leve, simples de instalar e executável
 em computadores com restrições de segurança, que costumam bloquear bibliotecas
 com arquivos compilados -- razão pela qual o classificador de intenções foi
 implementado em Python puro, em vez de utilizar bibliotecas de aprendizado
-de máquina como o \textit{scikit-learn}. A opção por um classificador
-leve baseado em TF-IDF e similaridade de cosseno, em vez de modelos de
-linguagem de grande porte (LLMs) ou arquiteturas de \textit{Retrieval-Augmented
-Generation} (RAG), fundamenta-se em quatro razões práticas. Primeiro, a
-\textbf{precisão institucional}: como observado por Antico et al. (2024),
-modelos generativos podem produzir respostas imprecisas ou links
-inexistentes, enquanto respostas fixas e previamente revisadas pela
-Secretaria garantem conformidade com os editais e normas do IFSC. Segundo,
-a \textbf{proteção de dados (LGPD)}: o processamento local evita o envio
-de mensagens de estudantes -- que frequentemente contêm dados pessoais ou
-situações acadêmicas sensíveis -- para APIs de terceiros. Terceiro,
-\textbf{custo e infraestrutura}: a arquitetura adotada executa em Python
-puro, sem exigir GPUs, servidores dedicados ou pagamento por volume de
-tokens. Quarto, a \textbf{sequência de evolução da solução}: o problema central identificado na entrevista é a ausência de registro e de métricas sobre o que é solicitado e o que é resolvido (Seção~\ref{sec:entrevista}), e não apenas a geração de respostas. Por isso, a primeira etapa foi organizar e medir o atendimento, com menus, registro de demandas, status e pergunta de satisfação. O mapeamento dos processos (Figuras~\ref{fig:justificativa} a~\ref{fig:matricula}) mostrou que a informação institucional está distribuída em diferentes páginas e sistemas do IFSC, em processos de mais de quinze etapas, e a qualidade das respostas de um sistema baseado em recuperação de documentos depende da organização e da atualização dessa base, como indicam as imprecisões e os links inexistentes relatados por Antico et al. (2024). Os dados produzidos pelo painel (assuntos mais demandados, perguntas sem resposta e atendimentos não resolvidos) indicam quais partes da base institucional devem ser organizadas primeiro e servem de conjunto de avaliação para uma etapa posterior com RAG. Nesse sentido, o uso de RAG representa a evolução natural do sistema
-para responder a dúvidas fora das 13 intenções mapeadas, e o isolamento do
-módulo de PLN na arquitetura permite substituir ou complementar o
-classificador atual sem alterar o núcleo do chatbot. A Tabela~\ref{tab:modulos} resume a
+de máquina como o \textit{scikit-learn}.
+
+Nesta etapa do projeto, adotou-se um classificador leve baseado em
+TF-IDF e similaridade de cosseno, solução que poderá ser complementada
+em evoluções futuras por arquiteturas de \textit{Retrieval-Augmented
+Generation} (RAG) -- técnica que permite a um modelo de inteligência
+artificial consultar documentos e manuais da própria instituição antes
+de formular uma resposta, ampliando o alcance do atendimento.  A adoção desse classificador nesta fase inicial
+fundamenta-se em quatro critérios práticos do projeto: (i)
+\textbf{precisão institucional}, garantindo que respostas sobre editais e
+normas do IFSC sejam fixas e previamente revisadas pela Secretaria; (ii)
+\textbf{proteção de dados (LGPD)}, processando as mensagens localmente
+sem envio de informações dos estudantes a serviços externos; (iii)
+\textbf{leveza de infraestrutura}, executando integralmente em Python
+puro sem exigir GPUs ou servidores dedicados; e (iv) \textbf{evolução
+gradual}, uma vez que o objetivo prioritário desta primeira entrega é
+estruturar o atendimento e gerar métricas no painel de controle. Os
+dados coletados pelo painel (assuntos mais demandados, perguntas sem
+resposta e atendimentos não resolvidos) indicarão quais conteúdos
+institucionais devem ser organizados primeiro, servindo de base para
+incorporar o RAG de forma complementar em etapas posteriores, sem
+necessidade de alterar o núcleo do chatbot. A Tabela~\ref{tab:modulos} resume a
 responsabilidade de cada arquivo do projeto.
 
 \end{multicols}
@@ -756,72 +824,64 @@ conversa. A Figura~\ref{fig:telas} apresenta as telas do chatbot nesse fluxo.
 
 \subsection{Tratamento de Texto Livre}\label{sec:textolivre}
 
-Quando o usuário digita uma mensagem fora das opções numéricas do menu, o
-sistema recorre ao módulo de interpretação de texto livre. Esse módulo foi
-implementado com duas opções de operação, selecionáveis por meio de um
-botão na interface: o modo \textit{apenas com palavras-chave} e o modo
-\textit{com PLN}. Essa divisão permite comparar, durante os testes do
-protótipo, o comportamento do sistema com e sem o tratamento de linguagem
-natural. Em qualquer dos modos, os números do menu e o comando ``menu'' têm
-prioridade e são tratados diretamente, sem interpretação de texto.
+Quando o usuário prefere escrever sua dúvida com as próprias palavras, em
+vez de digitar os números do menu, o sistema aciona o módulo de
+interpretação de texto livre. Para permitir comparar o desempenho do
+sistema durante os testes, a tela do chat conta com um botão que alterna
+entre dois modos de funcionamento: o modo \textit{apenas com
+palavras-chave} (mais simples) e o modo \textit{com PLN} (mais
+inteligente). Em qualquer um dos modos, comandos numéricos do menu e a
+palavra ``menu'' têm prioridade absoluta e são atendidos imediatamente.
 
-No modo com palavras-chave, a mensagem é normalizada (conversão para
-minúsculas e remoção de acentos) e o sistema procura nela, por
-correspondência de trecho, uma das 43 palavras-chave cadastradas,
-associadas às demandas mais comuns levantadas na entrevista (como
-``matrícula'', ``diploma'', ``curso'', entre outras). Se uma palavra-chave é
-identificada, o chatbot sugere a resposta correspondente; caso nenhuma
-seja encontrada, informa que não compreendeu a mensagem e exibe o menu
-novamente, para que o usuário prossiga pela navegação guiada. Quando a
-palavra-chave indica um pedido de atendente humano (como ``atendente'' ou
-``humano''), o bot reforça o menu principal e orienta o usuário a digitar a
-opção 4.
+No modo \textbf{com PLN} (padrão do sistema), o chatbot segue cinco
+etapas em sequência para descobrir o que o usuário deseja:
 
-No modo com PLN, a mensagem é primeiro submetida a um classificador de
-intenções, implementado em Python sem bibliotecas externas de aprendizado
-de máquina, a partir das técnicas de TF-IDF e similaridade de cosseno
-(Seção~\ref{sec:pln}). A base do classificador é um conjunto de 141 frases
-de exemplo, distribuídas em 13 intenções: as seis respostas informativas
-do chatbot, o pedido de atendente, quatro tipos de saudação, o
-agradecimento e a despedida. Cada frase é convertida em um vetor que
-considera palavras isoladas e pares de palavras vizinhas, com maior peso
-para os termos mais raros; a mensagem do usuário recebe a mesma
-representação e é comparada com todas as frases de exemplo, adotando-se a
-intenção da mais semelhante, desde que a similaridade alcance o limiar de
-0,30. Abaixo desse valor, o sistema prefere não arriscar uma resposta e
-recorre à busca por palavras-chave descrita acima, que atua como rede de
-segurança.
+\begin{enumerate}
+  \item \textbf{Normalizar:} o sistema limpa o texto digitado,
+  convertendo todas as letras para minúsculas, removendo acentos e
+  separando a frase tanto em palavras isoladas quanto em pares de
+  palavras vizinhas;
+  \item \textbf{Vetorizar:} a mensagem limpa é transformada em uma ficha
+  numérica (vetor TF-IDF, explicado na Seção~\ref{sec:pln}), dando mais
+  peso às palavras que realmente identificam o assunto;
+  \item \textbf{Comparar com as 141 frases:} o vetor da mensagem é
+  comparado, pela similaridade de cosseno, com todas as 141 frases de
+  exemplo previamente cadastradas no sistema, organizadas em 13
+  intenções (seis respostas informativas, pedido de atendente, quatro
+  tipos de saudação, agradecimento e despedida);
+  \item \textbf{Aplicar o limiar de 0,30:} o sistema verifica qual frase
+  de exemplo teve a maior nota de semelhança; se essa nota for igual ou
+  superior a $0{,}30$ (nível mínimo de confiança), o chatbot assume aquela
+  intenção e envia a resposta correspondente;
+  \item \textbf{Usar palavras-chave como reserva:} caso a semelhança
+  fique abaixo de $0{,}30$ -- indicando que o classificador não teve
+  certeza suficiente --, o sistema recorre automaticamente à busca por
+  43 palavras-chave cadastradas (como ``matrícula'', ``diploma'' ou
+  ``curso''). Se nenhuma palavra-chave for encontrada, o bot informa que
+  não compreendeu e reapresenta o menu principal.
+\end{enumerate}
 
-Não há uma etapa de treinamento separada: o índice é montado em memória
-quando o servidor inicia, de modo que ampliar o conjunto de exemplos exige
-apenas editar o arquivo de frases. A opção por uma implementação em Python
-puro mantém o sistema leve e evita problemas de execução em computadores
-cujas políticas de segurança bloqueiam bibliotecas compiladas.
+Já quando o botão da interface está configurado no modo \textbf{apenas
+com palavras-chave}, o sistema pula as etapas de vetorização e
+comparação (passos 2 a 4) e vai direto da normalização para a busca pelas
+43 palavras-chave. Na prática, o modo com PLN consegue entender frases
+variadas mesmo sem palavras exatas -- por exemplo, reconhece que
+``não pude ir à aula por doença'' trata de justificativa de ausência, além
+de responder a cumprimentos como ``bom dia'' e ``obrigada'' --,
+enquanto o modo simples exige que uma das palavras cadastradas apareça
+exatamente na frase.
 
-A resposta do chatbot pode ter dois níveis de detalhe. Para a maioria dos
-serviços de requerimento, a resposta é uma lista geral dos assuntos
-tratados pela Secretaria, com o link do requerimento eletrônico (opção 1.1
-do menu). Já a justificativa de ausência, uma das dúvidas mais frequentes
-relatadas na entrevista, possui uma intenção própria: quando o usuário
-pergunta sobre faltas, o chatbot responde diretamente com o procedimento
-resumido -- solicitar a justificativa pelo Requerimento Online anexando o
-documento comprobatório, ou enviar o modelo de requerimento por e-mail à
-secretaria --, em vez de apresentar a lista completa. Essa separação foi
-motivada por um teste do protótipo em que a mensagem ``faltei ontem'' era
-corretamente associada ao grupo de requerimentos, mas recebia como
-resposta uma lista extensa, sem o passo a passo do serviço desejado.
-
-Na prática, a diferença entre os modos aparece em mensagens que não contêm
-uma palavra-chave exata. A mensagem ``faltei ontem e quero justificar'', por
-exemplo, é associada pelo classificador à intenção de justificativa de
-ausência, e ``não pude ir à aula por doença'', que não contém nenhuma das
-palavras-chave cadastradas, também é reconhecida no modo com PLN; já as saudações e agradecimentos (como ``bom dia'' e ``obrigada''), só são
-reconhecidos no modo com PLN.
-
-Para orientar usuários com pouca familiaridade com chatbots, a mensagem do
-menu informa que, se nenhuma opção resolver a dúvida, é possível escrever
-a pergunta diretamente, acompanhada de um exemplo de uso: em vez de ``Como
-faço minha matrícula?'', basta digitar ``matrícula''.
+A base de exemplos é carregada na memória assim que o servidor inicia,
+sem necessidade de treinamento demorado, o que permite ampliar o
+vocabulário do robô apenas editando o arquivo de frases. Além disso, para
+evitar respostas longas demais, dúvidas muito frequentes ganharam
+atalhos diretos: enquanto pedidos gerais de requerimento exibem a lista
+completa de serviços da Secretaria (opção 1.1), perguntas sobre faltas
+acionam uma intenção exclusiva que já entrega o passo a passo resumido da
+justificativa de ausência. Por fim, para ajudar usuários pouco
+habituados a chatbots, o menu inicial orienta que é possível escrever
+apenas palavras-chave diretas -- como ``matrícula'' em vez de uma frase
+completa.
 
 \subsection{Encerramento do Atendimento}
 
@@ -939,7 +999,7 @@ implementados e operantes.
 
 Para mensurar objetivamente o desempenho do módulo de interpretação de texto livre e comparar os dois modos de operação disponíveis no protótipo, elaborou-se um conjunto de teste inédito composto por 52 mensagens não presentes na base de treinamento (\texttt{training\_data.py}). O conjunto reúne perguntas diretas, expressões informais, erros de digitação, mensagens longas, fórmulas de cortesia e 10 perguntas fora do escopo da Secretaria Acadêmica (como horários do refeitório ou senha da rede sem fio), nas quais o comportamento esperado é devolver o menu principal sem atribuir nenhuma intenção.
 
-Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no modo híbrido com PLN (no qual as palavras-chave atuam como contingência quando a similaridade fica abaixo do limiar configurado). No modo apenas por palavras-chave, o chatbot acertou 27 das 52 mensagens (51,9\%). Com a ativação do PLN no limiar padrão de 0,30, a taxa global de acerto elevou-se para 65,4\% (34/52), representando um ganho de 13,5 pontos percentuais. A Tabela~\ref{tab:comparacao_pln} apresenta o desempenho por intenção nos dois modos lado a lado.
+Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no modo híbrido com PLN (no qual as palavras-chave atuam como contingência quando a similaridade fica abaixo do limiar configurado). No modo apenas por palavras-chave, o chatbot acertou 28 das 52 mensagens (53,8\%). Com a ativação do PLN no limiar padrão de 0,30, a taxa global de acerto elevou-se para 67,3\% (35/52), representando um ganho de 13,5 pontos percentuais. A Tabela~\ref{tab:comparacao_pln} apresenta o desempenho por intenção nos dois modos lado a lado.
 
 \end{multicols}
 \begin{table}[H]
@@ -948,7 +1008,7 @@ Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no mo
     \hline
     \textbf{Categoria / Intenção} & \textbf{Total} & \textbf{Só Palavras-Chave} & \textbf{Com PLN (0,30)} & \textbf{Diferença} \\ \hline
     1.1 -- Requerimento & 7 & 4 (57,1\%) & 4 (57,1\%) & 0,0 p.p. \\ \hline
-    Justificativa de ausência & 6 & 3 (50,0\%) & 3 (50,0\%) & 0,0 p.p. \\ \hline
+    Justificativa de ausência & 6 & 4 (66,7\%) & 4 (66,7\%) & 0,0 p.p. \\ \hline
     1.2 -- Cursos ofertados & 5 & 4 (80,0\%) & 3 (60,0\%) & -20,0 p.p. \\ \hline
     1.3 -- Inscrições em aberto & 5 & 1 (20,0\%) & 5 (100,0\%) & +80,0 p.p. \\ \hline
     2 -- CERE (estágio, eventos, imprensa) & 5 & 1 (20,0\%) & 1 (20,0\%) & 0,0 p.p. \\ \hline
@@ -956,16 +1016,62 @@ Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no mo
     4 -- Falar com atendente & 4 & 3 (75,0\%) & 3 (75,0\%) & 0,0 p.p. \\ \hline
     Cortesia (saudações, agradecimento, despedida) & 5 & 0 (0,0\%) & 5 (100,0\%) & +100,0 p.p. \\ \hline
     Fora de escopo (devolver menu) & 10 & 10 (100,0\%) & 8 (80,0\%) & -20,0 p.p. \\ \hline
-    \textbf{TOTAL GERAL} & \textbf{52} & \textbf{27 (51,9\%)} & \textbf{34 (65,4\%)} & \textbf{+13,5 p.p.} \\ \hline
+    \textbf{TOTAL GERAL} & \textbf{52} & \textbf{28 (53,8\%)} & \textbf{35 (67,3\%)} & \textbf{+13,5 p.p.} \\ \hline
   \end{tabular}
   \caption{Comparação de acertos entre o modo por palavras-chave e o modo com PLN (limiar = 0,30)}
   \label{tab:comparacao_pln}
 \end{table}
 \begin{multicols}{2}
 
+Além da taxa global de acerto, a Tabela~\ref{tab:precisao_revocacao}
+detalha o desempenho do modo com PLN (limiar = $0{,}30$) sob três
+métricas complementares: a \textbf{precisão} (proporção de acertos entre
+todas as vezes em que o bot acionou aquela intenção), a
+\textbf{revocação} (proporção de mensagens de uma intenção que o bot
+conseguiu identificar) e a \textbf{medida F1} (média harmônica entre
+precisão e revocação).
+
+\end{multicols}
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    \textbf{Intenção} & \textbf{Total} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1} \\ \hline
+    1.1 Requerimento & 7 & 100,0\% & 57,1\% & 72,7\% \\ \hline
+    Justificativa de ausência & 6 & 100,0\% & 66,7\% & 80,0\% \\ \hline
+    1.2 Cursos ofertados & 5 & 42,9\% & 60,0\% & 50,0\% \\ \hline
+    1.3 Inscrições em aberto & 5 & 83,3\% & 100,0\% & 90,9\% \\ \hline
+    2 CERE & 5 & 50,0\% & 20,0\% & 28,6\% \\ \hline
+    3 Assistência estudantil & 5 & 100,0\% & 40,0\% & 57,1\% \\ \hline
+    4 Falar com atendente & 4 & 75,0\% & 75,0\% & 75,0\% \\ \hline
+    Cortesia & 5 & 50,0\% & 100,0\% & 66,7\% \\ \hline
+    Fora de escopo & 10 & 61,5\% & 80,0\% & 69,6\% \\ \hline
+    \textbf{Média (macro)} & 52 & \textbf{73,6\%} & \textbf{66,5\%} & \textbf{65,6\%} \\ \hline
+  \end{tabular}
+  \caption{Precisão, revocação e F1 por intenção no modo com PLN (limiar = 0,3)}
+  \label{tab:precisao_revocacao}
+\end{table}
+\begin{multicols}{2}
+
+Os indicadores evidenciam um comportamento conservador e seguro do
+classificador: a média macro de \textbf{precisão atingiu 73,6\%},
+chegando a \textbf{100,0\%} nas intenções \textit{1.1 Requerimento},
+\textit{Justificativa de ausência} e \textit{3 Assistência estudantil}.
+Isso significa que, sempre que o sistema respondeu sobre esses temas, a
+informação estava correta, sem gerar falsos positivos. Por outro lado, a
+\textbf{revocação média ficou em 66,5\%} (com menor índice em
+\textit{2 CERE}, com 20,0\%), indicando que algumas variações de
+perguntas ainda não alcançaram o limiar de $0{,}30$ e caíram no fluxo
+de contingência. Já a baixa precisão em \textit{1.2 Cursos ofertados}
+(42,9\%) e \textit{Cortesia} (50,0\%) confirma o impacto dos falsos
+positivos gerados por termos institucionais genéricos (como ``câmpus'')
+e fórmulas educadas (como ``gostaria''), detalhados na análise de erros
+a seguir.
+
 Os resultados mostram que o PLN não superou o método por palavras-chave em todas as categorias, mas trouxe ganhos expressivos na flexibilidade semântica: enquanto as palavras-chave obtiveram 0,0\% nas expressões de cortesia e 20,0\% em \textit{Inscrições em aberto}, o PLN atingiu 100,0\% em ambos os grupos, reconhecendo variações como ``quando abre o próximo vestibular?'' e ``mano tem inscrição aberta pra algum curso agr?''. Em contrapartida, o modo por palavras-chave superou o PLN em \textit{Cursos ofertados} (80,0\% contra 60,0\%) e \textit{Fora de escopo} (100,0\% contra 80,0\%), pois termos genéricos presentes nos exemplos de treino provocaram falsos positivos em perguntas externas.
 
-A fixação do limiar de similaridade em 0,30 foi validada por meio de testes comparativos com os valores 0,20 e 0,40, buscando equilibrar sensibilidade e prevenção de respostas incorretas. Com o limiar em 0,20, o acerto global recuou para 61,5\% (32/52), pois o modelo tornou-se permissivo demais e respondeu indevidamente a 7 das 10 perguntas fora de escopo (reduzindo a rejeição correta de 80,0\% para 30,0\%). Já ao elevar o limiar para 0,40, o acerto global caiu para 57,7\% (30/52), uma vez que formulações válidas com sinônimos deixaram de atingir a pontuação mínima exigida, derrubando a precisão em \textit{Inscrições em aberto} de 100,0\% para 40,0\%. Como essa comparação de limiares foi feita sobre o mesmo conjunto de 52 mensagens usado para medir o desempenho, os valores reportados podem estar otimistas; uma avaliação mais rigorosa exigiria separar um conjunto de ajuste e outro de teste.
+A fixação do limiar de similaridade em 0,30 foi validada por meio de testes comparativos com os valores 0,20 e 0,40, buscando equilibrar sensibilidade e prevenção de respostas incorretas. Com o limiar em 0,20, o acerto global recuou para 63,5\% (33/52), pois o modelo tornou-se permissivo demais e respondeu indevidamente a 7 das 10 perguntas fora de escopo (reduzindo a rejeição correta de 80,0\% para 30,0\%). Já ao elevar o limiar para 0,40, o acerto global caiu para 59,6\% (31/52), uma vez que formulações válidas com sinônimos deixaram de atingir a pontuação mínima exigida. Como essa comparação de limiares foi feita sobre o mesmo conjunto de 52 mensagens usado para medir o desempenho, os valores reportados podem estar otimistas; uma avaliação mais rigorosa exigiria separar um conjunto de ajuste e outro de teste.
 
 \subsection{Análise de Erros}
 
@@ -986,9 +1092,8 @@ Para orientar o aprimoramento do classificador, analisaram-se quatro falhas repr
 O painel de controle já é capaz de registrar cada atendimento realizado
 pelo chatbot, incluindo o protocolo, a mensagem recebida, a intenção reconhecida pelo módulo de PLN e se o usuário informou que a dúvida foi sanada ou não -- um retrato exatamente do tipo de dado que, segundo
 relatado na entrevista (Seção~\ref{sec:entrevista}), inexiste no atendimento atual via
-WhatsApp. No protótipo hospedado, o banco de dados registrou 130 demandas
-(incluindo testes realizados pela autora e por voluntários durante a
-validação), das quais 126 permaneciam pendentes de triagem e 4 haviam sido marcadas
+WhatsApp. Além disso, ao categorizar intenções diretamente ligadas à permanência e ao êxito estudantil — como justificativas de ausência, trancamento ou cancelamento de matrícula e acesso à Assistência Estudantil —, o painel fornece subsídios para que a gestão identifique gargalos administrativos e demandas críticas de vulnerabilidade ou risco de evasão antes mesmo que o estudante interrompa seu vínculo. No protótipo hospedado, o banco de dados registrou 130 demandas
+(incluindo testes realizados pela autora e por sete voluntários durante a validação, sendo um deles o servidor da secretaria do IFSC e os outros seis pessoas externas ao IFSC, da comunidade em geral), das quais 126 permaneciam pendentes de triagem e 4 haviam sido marcadas
 como resolvidas pelo atendente. Nas respostas à pergunta de satisfação,
 o modo com PLN recebeu 11 respostas \textit{sim} e 4 \textit{não}
 (73,3\% de resolução nas 15 interações avaliadas), e o modo por
@@ -1057,11 +1162,11 @@ resultados e tratadas antes de uma implantação definitiva:
 
 Este trabalho apresentou o desenvolvimento de um chatbot voltado ao
 atendimento da Secretaria Acadêmica do IFSC -- Câmpus Garopaba,
-utilizando o \textit{framework} Flask, um módulo de interpretação de texto
+utilizando o framework Flask, um módulo de interpretação de texto
 livre baseado em TF-IDF e similaridade de cosseno e um painel de
 controle para registro das interações. A proposta buscou enfrentar tanto
 a sobrecarga no atendimento via WhatsApp quanto a ausência de métricas
-sobre volume e resolutividade das demandas do setor.
+sobre volume e resolutividade das demandas do setor. Do ponto de vista institucional, a centralização e a agilidade no esclarecimento de dúvidas sobre processos acadêmicos e assistência estudantil alinham-se às políticas de permanência e êxito do IFSC, reduzindo barreiras de comunicação que podem desmotivar ou atrasar o percurso formativo do estudante. Contudo, a efetividade do sistema na redução da fila real do WhatsApp e na satisfação contínua dos estudantes ainda depende de avaliação em ambiente de produção.
 
 Em relação aos objetivos específicos estabelecidos na
 Seção~\ref{sec:objetivos}, os resultados obtidos permitem verificar o
@@ -1082,14 +1187,15 @@ atendimento de cada etapa:
   interface de conversação, do fluxo guiado por menus e do painel de
   controle em SQLite, detalhados na Seção~\ref{sec:desenvolvimento} e
   validados quanto ao fluxo de registro na Seção~\ref{sec:resultados};
-  \item O quarto objetivo, de implementar recursos de Processamento de
+    \item O quarto objetivo, de implementar recursos de Processamento de
   Linguagem Natural para interpretar perguntas em texto livre, foi
   atendido pelo classificador em Python puro descrito na
-  Seção~\ref{sec:textolivre}, que elevou a taxa de acerto de 51,9\% para
-  65,4\% no teste com 52 mensagens inéditas (Seção~\ref{sec:resultados}),
-  embora ainda apresente limitações diante de erros ortográficos,
-  saudações iniciais em frases longas e termos institucionais genéricos.
-\end{itemize}
+  Seção~\ref{sec:textolivre}, que elevou a taxa de acerto de 53,8\% para
+  67,3\% (com precisão macro de 73,6\% e medida F1 de 65,6\%) no teste
+  com 52 mensagens inéditas (Seção~\ref{sec:resultados}), embora ainda
+  apresente limitações diante de erros ortográficos, saudações iniciais em
+  frases longas e termos institucionais genéricos.
+
 
 Os testes realizados demonstram a viabilidade técnica do protótipo em
 ambiente controlado e indicam boa aceitação inicial na validação
@@ -1115,7 +1221,7 @@ ANTICO, Chiara; GIORDANO, Stefano; KOYUTURK, Cansu; OGNIBENE, Dimitri.
 Unimib Assistant: designing a student-friendly RAG-based chatbot for all
 their needs. In: \textbf{Italian Workshop on Artificial Intelligence for
 Human Machine Interaction (AIxHMI 2024)}, Bolzano, 2024. arXiv:2411.19554.
-Disponível em: \url{https://arxiv.org}. Acesso em: 12 out.
+Disponível em: \url{https://www.google.com/url?q=https://arxiv.org/abs/2411.19554&source=gmail&ust=1795993027734000&sa=E}. Acesso em: 12 out.
 2026.
 
 \bibitem[Balderas et~al. 2023]{balderas2023}
@@ -1128,7 +1234,7 @@ students in emergency situation. \textbf{Heliyon}, v. 9, n. 9, e19517,
 BOCKLISCH, Tom; FAULKNER, Joey; PAWLOWSKI, Nick; NICHOL, Alan. Rasa:
 Open Source Language Understanding and Dialogue Management. In:
 \textbf{NIPS Workshop on Conversational AI}, Long Beach, 2017.
-arXiv:1712.05181. Disponível em: \url{https://arxiv.org}.
+arXiv:1712.05181. Disponível em: \url{https://www.google.com/url?q=https://arxiv.org/abs/1712.05181&source=gmail&ust=1795993027734000&sa=E}.
 Acesso em: 27 nov. 2026.
 
 \bibitem[Brasil 2018]{brasil2018}
@@ -1140,11 +1246,11 @@ Paulo: Saraiva Uni, 2020.
 
 \bibitem[Flask 2026]{flask2026}
 FLASK. \textbf{Flask Documentation}. Pallets Projects. Disponível em:
-\url{https://palletsprojects.com}. Acesso em: 22 set. 2026.
+\url{https://www.google.com/url?q=https://flask.palletsprojects.com/&source=gmail&ust=1795993027734000&sa=E}. Acesso em: 22 set. 2026.
 
 \bibitem[IBM 2026]{ibm2026}
 IBM. \textbf{O que é processamento de linguagem natural?}. Disponível em:
-\url{https://ibm.com}.
+\url{https://www.google.com/url?q=https://www.ibm.com/br-pt/think/topics/natural-language-processing&source=gmail&ust=1795993027734000&sa=E}.
 Acesso em: 22 set. 2026.
 
 \bibitem[Santana et~al. 2021]{santana2021}
@@ -1169,6 +1275,7 @@ the ACM}, v. 9, n. 1, p. 36--45, 1966.
 \end{thebibliography}
 
 
+\end{itemize}
 \end{multicols}
 
 \end{document}
