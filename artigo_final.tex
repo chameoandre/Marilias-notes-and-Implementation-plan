@@ -27,12 +27,12 @@
 \maketitle
 
 \begin{abstract}
-Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52) --- with 73.6\% macro precision and 65.6\% F1-score --- outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring heavy language models.
+Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52) --- with 73.6\% macro precision and 65.6\% F1-score --- outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring high computational power.
 \end{abstract}
 
 
 \begin{resumo}
-Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52) --- com precisão macro de 73,6\% e medida F1 de 65,6\% ---, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir modelos de linguagem pesados.
+Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52) --- com precisão macro de 73,6\% e medida F1 de 65,6\% ---, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir alto poder computacional.
 \end{resumo}
 
 
@@ -321,9 +321,7 @@ utilizada, como o limite de 20 documentos e a necessidade de uma conta
 paga da OpenAI para uso além de determinado número de mensagens. Esses
 achados indicam que, embora modelos de linguagem de grande porte
 produzam respostas mais naturais, ainda apresentam risco de imprecisão,
-o que reforça a pertinência de uma abordagem baseada em regras e em
-respostas previamente definidas e revisadas pela secretaria, como a
-proposta neste trabalho.
+o que reforça a necessidade de revisão institucional das respostas, pois LLM/RAG e classificadores leves são abordagens complementares.
 
 Os trabalhos analisados demonstram que o uso de chatbots no contexto
 acadêmico apresenta resultados positivos quanto à automação do
@@ -997,7 +995,22 @@ totalidade em relação ao fluxo descrito na Seção~\ref{sec:desenvolvimento}: 
 satisfação e o registro das interações no painel de controle já estão
 implementados e operantes.
 
-Para mensurar objetivamente o desempenho do módulo de interpretação de texto livre e comparar os dois modos de operação disponíveis no protótipo, elaborou-se um conjunto de teste inédito composto por 52 mensagens não presentes na base de treinamento (\texttt{training\_data.py}). O conjunto reúne perguntas diretas, expressões informais, erros de digitação, mensagens longas, fórmulas de cortesia e 10 perguntas fora do escopo da Secretaria Acadêmica (como horários do refeitório ou senha da rede sem fio), nas quais o comportamento esperado é devolver o menu principal sem atribuir nenhuma intenção.
+Para mensurar objetivamente o desempenho do módulo de interpretação de
+texto livre e comparar os dois modos de operação disponíveis no
+protótipo, elaborou-se um conjunto de teste inédito composto por 52
+mensagens. As frases foram redigidas pela própria autora com base nas
+dúvidas reais levantadas na entrevista com a Secretaria Acadêmica,
+tomando o cuidado de não repetir exemplos já presentes na base de
+treinamento (\texttt{training\_data.py}). O conjunto reúne perguntas
+diretas, expressões informais, erros de digitação, mensagens longas,
+fórmulas de cortesia e 10 perguntas fora do escopo do setor (como
+horários do refeitório ou senha da rede wi fi). Para cada mensagem,
+definiu-se previamente o resultado esperado: a intenção correspondente
+que o chatbot deveria acionar; no caso das fórmulas de cortesia, o
+reconhecimento de qualquer saudação, agradecimento ou despedida; e, nas
+perguntas fora de escopo, a devolução do menu principal sem atribuir
+nenhuma intenção.
+
 
 Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no modo híbrido com PLN (no qual as palavras-chave atuam como contingência quando a similaridade fica abaixo do limiar configurado). No modo apenas por palavras-chave, o chatbot acertou 28 das 52 mensagens (53,8\%). Com a ativação do PLN no limiar padrão de 0,30, a taxa global de acerto elevou-se para 67,3\% (35/52), representando um ganho de 13,5 pontos percentuais. A Tabela~\ref{tab:comparacao_pln} apresenta o desempenho por intenção nos dois modos lado a lado.
 
@@ -1195,13 +1208,12 @@ atendimento de cada etapa:
   com 52 mensagens inéditas (Seção~\ref{sec:resultados}), embora ainda
   apresente limitações diante de erros ortográficos, saudações iniciais em
   frases longas e termos institucionais genéricos.
+  \end{itemize}
 
 
 Os testes realizados demonstram a viabilidade técnica do protótipo em
 ambiente controlado e indicam boa aceitação inicial na validação
-qualitativa com o servidor responsável pelo setor. Contudo, a efetividade
-do sistema na redução da fila real do WhatsApp e na satisfação contínua
-dos estudantes ainda depende de avaliação em ambiente de produção.
+qualitativa com o servidor responsável pelo setor. 
 
 Como trabalhos futuros, pretende-se corrigir as falhas identificadas na
 análise de erros -- removendo fórmulas de cortesia das intenções de
@@ -1209,7 +1221,7 @@ saudação, filtrando cumprimentos no início de mensagens extensas,
 adicionando \textit{stopwords} institucionais e incorporando \textit{n}-gramas de
 caracteres para tolerância a erros de digitação --, além de ampliar as
 respostas específicas por serviço e conduzir um período de uso real com
-estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar uma abordagem com RAG, comparando-a ao classificador atual sobre o mesmo conjunto de teste, além de permitir ao usuário consultar o status e o parecer de demandas anteriores.
+estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida
 
 \section{Referências}
 
@@ -1275,7 +1287,6 @@ the ACM}, v. 9, n. 1, p. 36--45, 1966.
 \end{thebibliography}
 
 
-\end{itemize}
 \end{multicols}
 
 \end{document}
