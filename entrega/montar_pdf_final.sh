@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 FOLHA_PDF="${1:-$SCRIPT_DIR/folha_aprovacao.pdf}"
-ARTIGO_PDF="${2:-$ROOT_DIR/artigo_final.pdf}"
+ARTIGO_PDF="${2:-$ROOT_DIR/artigo_final_ifsc_abnt.pdf}"
 SAIDA_PDF="${3:-$SCRIPT_DIR/TCC_Marilia_Stefenon_FINAL.pdf}"
 
 if [[ ! -f "$FOLHA_PDF" ]]; then

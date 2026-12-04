@@ -1,0 +1,1302 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==============================================================================
+% TEMPLATE OFICIAL DE ARTIGOS DO IFSC --- ABNT NBR 6022:2018 / NBR 6024 / NBR 6028
+% ==============================================================================
+\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}{./}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{newfloat}
+\usepackage{caption}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do&\do=}
+\usepackage[alf,abnt-emphasize=bf,abnt-url-package=none]{abntex2cite}
+
+% Espaçamento simples (NBR 6022:2018) e recuo padrão ABNT (1,25 cm)
+\singlespacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt}
+\sloppy
+
+% Paginação ABNT/IFSC: canto superior direito (10 pt), oculta na 1a página do artigo
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% Numeração progressiva das seções (ABNT NBR 6024:2012)
+% Primária: CAIXA ALTA NEGRITO | Secundária: CAIXA ALTA sem negrito | Terciária: Negrito
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection}{0.6em}{\MakeUppercase}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% Quadros (laterais fechadas) e Tabelas (laterais abertas - IBGE), título ACIMA com travessão
+\DeclareFloatingEnvironment[fileext=loq,listname={Lista de Quadros},name=Quadro,placement=H]{quadro}
+\captionsetup{
+  labelsep=endash,
+  justification=centering,
+  singlelinecheck=false,
+  font={normalsize},
+  labelfont={normalfont},
+  position=top,
+  skip=4pt
+}
+\newcommand{\fonteautora}{\par\vspace{3pt}{\footnotesize Fonte: Elaborado pela autora (2026).}}
+
+% Título da seção Referências centralizado, sem número, CAIXA ALTA NEGRITO
+\renewcommand{\refname}{REFERÊNCIAS}
+\addto\captionsbrazil{\renewcommand{\refname}{REFERÊNCIAS}}
+\makeatletter
+\renewenvironment{thebibliography}[1]
+  {\vspace{14pt}%
+   \begin{center}\normalfont\normalsize\bfseries\refname\end{center}%
+   \vspace{4pt}%
+   \list{}{
+     \setlength{\leftmargin}{0pt}%
+     \setlength{\itemindent}{0pt}%
+     \setlength{\itemsep}{10pt}%
+     \setlength{\parsep}{0pt}%
+     \raggedright
+   }%
+   \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}
+  {\endlist}
+\makeatother
+
+\begin{document}
+\thispagestyle{empty}
+
+% ==============================================================================
+% ELEMENTOS PRÉ-TEXTUAIS (ABNT NBR 6022:2018 / TEMPLATE OFICIAL IFSC)
+% ==============================================================================
+\begin{center}
+  \textbf{CHATBOT COM PLN E PAINEL DE GESTÃO PARA A SECRETARIA ACADÊMICA}\footnote{Artigo apresentado ao curso Superior de Tecnologia em Sistemas para Internet do Instituto Federal de Santa Catarina, Câmpus Garopaba, para obtenção do título de tecnóloga em Sistemas para Internet. 2026. Orientador: Prof. Dr. André Luiz Silva de Moraes.}\\[6pt]
+  \textbf{CHATBOT WITH NLP AND MANAGEMENT DASHBOARD FOR THE ACADEMIC SECRETARY}
+\end{center}
+
+\vspace{8pt}
+\begin{flushright}
+  Marília Stefenon Rodrigues\footnote{Discente do curso Superior de Tecnologia em Sistemas para Internet do Instituto Federal de Santa Catarina, Câmpus Garopaba. E-mail: marilia.sr@aluno.ifsc.edu.br.}
+\end{flushright}
+
+\vspace{10pt}
+{\noindent\textbf{Resumo:} Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52) --- com precisão macro de 73,6\% e medida F1 de 65,6\% ---, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir alto poder computacional.\par}
+
+\vspace{4pt}
+{\noindent\textbf{Palavras-chave:} chatbot educacional; processamento de linguagem natural; TF-IDF; similaridade de cosseno; secretaria acadêmica; Flask.\par}
+
+\vspace{10pt}
+{\noindent\textbf{Abstract:} Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52) --- with 73.6\% macro precision and 65.6\% F1-score --- outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring high computational power.\par}
+
+\vspace{4pt}
+{\noindent\textbf{Keywords:} educational chatbot; natural language processing; TF-IDF; cosine similarity; academic secretary; Flask.\par}
+
+\vspace{10pt}
+
+% ==============================================================================
+% ELEMENTOS TEXTUAIS
+% ==============================================================================
+\section{Introdução}
+
+Com o avanço das tecnologias digitais e o uso cada vez mais frequente da
+internet no cotidiano, a forma como as pessoas acessam serviços e
+informações tem se transformado significativamente. Nesse contexto, a
+inteligência artificial vem sendo amplamente utilizada para tornar
+processos mais rápidos, eficientes e acessíveis, especialmente em
+atividades relacionadas à comunicação e ao atendimento ao público. Entre
+as aplicações mais utilizadas dessa tecnologia destacam-se os chatbots,
+sistemas desenvolvidos para simular conversas humanas e responder
+automaticamente às solicitações dos usuários.
+
+Os chatbots têm sido amplamente empregados em diferentes plataformas
+digitais, como sites, aplicativos de mensagens e sistemas de atendimento
+automatizado. Seu uso tornou-se comum principalmente em serviços de
+atendimento ao cliente, devido à capacidade de fornecer respostas rápidas
+e disponibilidade contínua, funcionando inclusive fora do horário
+convencional de atendimento. Além disso, os avanços do Processamento de
+Linguagem Natural (PLN) têm permitido que esses sistemas compreendam
+melhor as intenções dos usuários, tornando a comunicação mais natural e
+eficiente \cite{ibm2026}.
+
+No ambiente acadêmico, as secretarias exercem papel fundamental no
+suporte aos estudantes, sendo responsáveis pelo atendimento de demandas
+relacionadas a matrículas, emissão de documentos, prazos, transferências
+e orientações gerais. No caso do IFSC -- Câmpus Garopaba, esse
+atendimento é realizado principalmente por WhatsApp, canal em que,
+conforme relatado pela própria Secretaria Acadêmica, não há qualquer
+controle sobre o volume de atendimentos realizados, a taxa de conclusão
+das solicitações ou a natureza dos assuntos tratados. Some-se a isso o
+fato de o atendimento por esse canal não ser instantâneo, dependendo da
+disponibilidade do servidor, e frequentemente exigir várias trocas de
+mensagens até a resolução completa da dúvida do aluno.
+
+Diante desse cenário, torna-se relevante o desenvolvimento de soluções
+tecnológicas capazes de auxiliar e otimizar o atendimento acadêmico,
+tanto do ponto de vista do usuário -- que passaria a ter respostas mais
+rápidas e disponíveis a qualquer horário -- quanto do ponto de vista da
+gestão do setor, que passaria a contar com dados objetivos sobre a
+demanda recebida. Ao reduzir entraves burocráticos e agilizar o acesso a
+serviços críticos -- como justificativa de faltas, assistência estudantil,
+rematrícula e requerimentos --, a ferramenta atua também como instrumento
+de apoio às políticas de permanência e êxito do IFSC, ajudando a prevenir
+a evasão estudantil motivada por desinformação, demora no suporte ou
+perda de prazos acadêmicos. Assim, este trabalho tem como objetivo
+desenvolver um chatbot para atendimento da secretaria acadêmica do
+Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, utilizando
+o framework Flask e técnicas de Processamento de Linguagem Natural, com a
+finalidade de automatizar respostas a dúvidas frequentes, facilitar o
+acesso às informações acadêmicas e suprir a ausência de métricas hoje
+existente no atendimento via WhatsApp.
+
+\section{Objetivos}\label{sec:objetivos}
+
+\subsection{Objetivo geral}
+
+Desenvolver um chatbot para atendimento da secretaria acadêmica do
+Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, utilizando
+o framework Flask e técnicas de Processamento de Linguagem Natural, com o
+objetivo de automatizar respostas a dúvidas frequentes e facilitar o
+acesso às informações acadêmicas tanto para estudantes quanto para a
+comunidade em geral.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+  \item Identificar as principais dúvidas e demandas frequentes
+  relacionadas ao atendimento da secretaria acadêmica do IFSC Garopaba;
+  \item Organizar uma base de informações institucionais para utilização
+  nas respostas automatizadas do chatbot;
+  \item Desenvolver uma aplicação web utilizando o framework Flask para
+  possibilitar a interação entre usuários e o sistema;
+  \item Implementar recursos de Processamento de Linguagem Natural para
+  interpretar perguntas dos usuários e fornecer respostas automatizadas
+  de forma eficiente.
+\end{itemize}
+
+\section{Conceitos}\label{sec:conceitos}
+
+Apresentaremos conceitos que iremos abordar ao longo deste trabalho.
+
+\subsection{Chatbot}
+
+Um chatbot é um programa computacional desenvolvido para simular
+conversas humanas por meio de linguagem natural, seja por texto ou voz.
+Essa tecnologia permite que usuários interajam com sistemas de forma mais
+intuitiva, semelhante a um atendimento realizado por uma pessoa. Os
+chatbots são amplamente utilizados em serviços digitais, especialmente no
+atendimento ao cliente, com o objetivo de responder dúvidas de forma
+rápida e eficiente, podendo, quando necessário, encaminhar a demanda para
+um atendente humano.
+
+De forma geral, um chatbot pode ser definido como um robô (bot) capaz de
+interpretar a linguagem natural -- diferentemente da linguagem de
+programação -- e responder de maneira adequada ao contexto da interação.
+Essa característica o distingue de outras abordagens, como o Text
+Analytics, cujo foco está na extração de informações e padrões a partir
+de dados textuais, e não na interação direta com o usuário.
+
+\textbf{Evolução da Tecnologia.} A evolução dos chatbots teve início na
+década de 1960, com sistemas baseados em regras simples e respostas
+pré-programadas. O marco pioneiro dessa área foi o programa ELIZA,
+desenvolvido por Joseph Weizenbaum no Massachusetts Institute of
+Technology (MIT), que simulava uma conversa em linguagem natural por meio
+de correspondência de padrões textuais \cite{weizenbaum1966}. Nas décadas
+seguintes, surgiram arquiteturas mais sofisticadas e assistentes virtuais
+comerciais impulsionados pelo avanço da inteligência artificial. Conforme
+destaca \citeonline[p.~66]{filatro2020}, o desenvolvimento dos chatbots acompanha
+essa evolução tecnológica, passando de sistemas baseados em regras fixas
+para modelos capazes de processar linguagem natural com maior fluidez e
+eficiência.
+
+\textbf{Funcionalidades e Aplicações.} Os chatbots modernos são capazes de
+conduzir conversas interativas mais longas e contextualizadas, pois
+conseguem armazenar informações ao longo da interação, integrando-se a
+diversas fontes de dados e indo além dos sistemas tradicionais de
+Question Answering (QA), que se limitam a responder perguntas
+específicas, sem manter um contexto contínuo de interação.
+
+Os chatbots podem ser classificados de acordo com a abordagem de design
+empregada: chatbots de fluxo, baseados em árvore de decisão fixa;
+chatbots orientados por Processamento de Linguagem Natural (PLN), que
+interpretam texto livre por meio de técnicas estatísticas ou modelos de
+aprendizado; chatbots com reconhecimento de fala; e chatbots com dados
+contextuais integrados. O chatbot desenvolvido neste trabalho combina um
+fluxo guiado por menus (primeira abordagem) com uma técnica clássica e
+leve de PLN, sem uso de modelos de linguagem: um classificador de
+intenções por similaridade textual (TF-IDF e cosseno) que não aprende
+durante o uso, mas compara a mensagem com frases de exemplo previamente
+cadastradas, conforme detalhado na Seção~\ref{sec:desenvolvimento}.
+
+\subsection{PLN}\label{sec:pln}
+
+O Processamento de Linguagem Natural (PLN) é uma área da ciência da
+computação e da inteligência artificial que tem como objetivo permitir
+que os computadores compreendam e se comuniquem utilizando a linguagem
+humana. Para isso, são utilizadas técnicas como o aprendizado de máquina,
+que possibilitam que os sistemas aprendam a partir de dados e interações,
+identificando palavras, interpretando contextos e reconhecendo intenções
+nas mensagens enviadas pelos usuários \cite{ibm2026}.
+
+Para classificar a
+intenção de uma mensagem, existem três abordagens principais:
+
+\begin{itemize}
+  \item \textbf{Busca por palavras-chave:} procura termos exatos
+  previamente cadastrados na frase. Por exemplo, ao receber
+  ``preciso de diploma'', o sistema identifica a palavra ``diploma'' e
+  aciona a resposta correspondente, mas falha se o aluno escrever ``como
+  pego meu certificado de conclusão?''.
+
+  \item \textbf{Similaridade estatística (TF-IDF com cosseno):}
+  transforma as frases em listas de números que medem a importância de
+  cada palavra e calcula a semelhança com exemplos conhecidos. Assim,
+  mesmo sem palavras idênticas, entende que ``não pude ir à aula'' se
+  aproxima de ``faltei ontem''.
+
+  \item \textbf{Modelos de linguagem de grande porte (LLMs):} redes
+  neurais avançadas treinadas com bilhões de textos, capazes de
+  interpretar contextos complexos e gerar respostas livres --- como
+  responder a uma dúvida longa misturando prazos de matrícula e regras de
+  estágio ---, porém exigem maior poder computacional e controle para
+  evitar imprecisões.
+\end{itemize}
+
+Neste trabalho, adotou-se a abordagem de \textbf{similaridade com TF-IDF
+e cosseno} (apoiada por palavras-chave como contingência), pois ela
+equilibra flexibilidade na compreensão de frases variadas com leveza
+computacional, dispensando grandes volumes de dados, treinamento
+contínuo ou servidores caros.
+
+Na prática, como o computador não lê palavras como uma pessoa, ele
+transforma cada frase em uma sequência ordenada de números chamada de
+\textbf{vetor} --- uma ficha numérica em que cada posição guarda a nota de
+importância de uma palavra. Na técnica \textbf{TF-IDF} (\textit{Term
+Frequency--Inverse Document Frequency}), palavras muito comuns recebem
+notas baixas e palavras que definem o assunto recebem notas altas. O
+peso de uma palavra $t$ em uma frase $d$, dentro de uma base com $N$
+exemplos, é dado por:
+
+\begin{equation}
+\text{TF-IDF}(t, d) = \text{TF}(t, d) \times \left(\ln\frac{N}{\text{df}(t)} + 1\right)
+\end{equation}
+
+\noindent em que $\text{TF}(t, d)$ é a frequência da palavra na frase e
+$\text{df}(t)$ é o número de exemplos da base em que ela aparece. Com a
+mensagem do usuário ($\vec{u}$) e cada frase de exemplo ($\vec{v}$)
+convertidas em vetores, o sistema mede a semelhança entre eles pela
+\textbf{similaridade de cosseno}:
+
+\begin{equation}
+\text{sim}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \, \|\vec{v}\|}
+\end{equation}
+
+Esse cálculo gera uma pontuação de $0$ (nenhuma palavra importante em
+comum) até $1$ (frases com o mesmo sentido). Imagine uma base com apenas
+duas frases cadastradas ($N=2$) para justificativa de ausência:
+
+\begin{itemize}
+  \item \textbf{Exemplo 1 ($e_1$):} ``faltei ontem''
+  \item \textbf{Exemplo 2 ($e_2$):} ``como justificar falta''
+\end{itemize}
+
+Juntando as palavras desses exemplos, forma-se o dicionário de cinco
+posições do sistema: $[\text{faltei}, \text{ontem}, \text{como},
+\text{justificar}, \text{falta}]$. Como cada termo aparece em apenas um
+exemplo ($\text{df}=1$), todos recebem peso $1{,}69$. Assim, o sistema
+converte cada frase em um vetor de cinco números (preenchendo com $0$ as
+palavras ausentes):
+
+\begin{itemize}
+  \item \textbf{Vetor do Exemplo 1:} $\vec{e}_1 = (1{,}69;\; 1{,}69;\; 0;\; 0;\; 0)$
+  \item \textbf{Vetor do Exemplo 2:} $\vec{e}_2 = (0;\; 0;\; 1{,}69;\; 1{,}69;\; 1{,}69)$
+\end{itemize}
+
+Quando um estudante envia a mensagem $m = \text{``faltei ontem e quero
+justificar''}$, o sistema ignora termos fora do dicionário (``e'',
+``quero'') e monta o \textbf{vetor da mensagem}:
+$\vec{m} = (1{,}69;\; 1{,}69;\; 0;\; 1{,}69;\; 0)$. Ao comparar $\vec{m}$
+com os vetores da base pela fórmula de cosseno, a mensagem atinge
+semelhança de $\mathbf{0{,}82}$ com $\vec{e}_1$ e de $\mathbf{0{,}33}$
+com $\vec{e}_2$. Como $0{,}82$ é a maior pontuação e supera o limiar
+mínimo de segurança ($0{,}30$), o chatbot conclui que o aluno deseja
+justificar uma ausência.
+
+\subsection{Flask}\label{sec:flask}
+
+O Flask é um framework utilizado na linguagem Python para o
+desenvolvimento de aplicações web. Ele é conhecido por ser simples e
+leve, permitindo que o programador crie sistemas de forma mais rápida e
+com maior liberdade na escolha das ferramentas utilizadas, além de ter a
+capacidade de escalar para aplicações mais complexas \cite{flask2026}. Por
+ser baseado em Python, o Flask possui compatibilidade nativa com
+bibliotecas de inteligência artificial e Processamento de Linguagem
+Natural, tornando-se uma alternativa adequada para projetos que envolvem
+chatbots e sistemas inteligentes -- característica central na escolha
+desse framework para o presente trabalho.
+
+\section{Trabalhos Relacionados}\label{sec:trabalhos}
+
+O uso de chatbots em ambientes acadêmicos tem crescido significativamente
+nos últimos anos, principalmente como forma de otimizar o atendimento aos
+estudantes e facilitar o acesso às informações institucionais. Diversas
+pesquisas vêm explorando a utilização de inteligência artificial e PLN
+para automatizar respostas relacionadas a matrículas, documentos,
+horários, disciplinas e demais serviços acadêmicos.
+
+Um exemplo particularmente relevante, por tratar-se do mesmo instituto
+proponente deste trabalho, é o de \citeonline{santos2024}, que apresentam um
+chatbot para atendimento da Secretaria Acadêmica do IFSC -- Câmpus
+Gaspar, construído com o framework Rasa \cite{bocklisch2017rasa} e a abordagem de Linguagem
+Simples. Os autores partiram da análise de conversas reais extraídas do
+WhatsApp do setor para identificar os tópicos mais recorrentes, chegando
+a um protótipo capaz de interpretar variações de linguagem natural em
+oito tópicos distintos (como atestados, cancelamento de matrícula e
+histórico escolar). O trabalho reforça a viabilidade de soluções baseadas
+em PLN para secretarias acadêmicas do próprio IFSC, ainda que utilizando
+um framework de maior complexidade que o proposto neste artigo.
+
+\citeonline{santana2021} propõem um chatbot para auxiliar estudantes de uma
+universidade pública brasileira a localizar informações sobre processos
+administrativos e dúvidas gerais do curso, obtendo alta acurácia na
+classificação da intenção das perguntas recebidas. Já \citeonline{balderas2023}
+apresentam um chatbot voltado à comunicação entre uma
+universidade espanhola e seus estudantes durante situações de
+emergência, como a pandemia de COVID-19, destacando o potencial dessas
+ferramentas para aliviar equipes de atendimento sobrecarregadas diante de
+demandas recorrentes.
+
+Mais recentemente, \citeonline{antico2024} apresentam o Unimib Assistant,
+um chatbot baseado em Retrieval-Augmented Generation (RAG), criado a
+partir do recurso de GPTs personalizados da OpenAI, para responder
+dúvidas de estudantes da Universidade de Milano-Bicocca com base em
+documentos e links institucionais. Em um teste de usabilidade qualitativo
+com seis estudantes, o chatbot foi apreciado pela experiência amigável,
+pelo tom conversacional e pelas respostas bem estruturadas, mas os
+autores relatam que as informações nem sempre eram totalmente precisas e
+que o sistema por vezes gerava links inexistentes, o que prejudicava a
+confiança dos usuários. Os autores apontam ainda restrições da plataforma
+utilizada, como o limite de 20 documentos e a necessidade de uma conta
+paga da OpenAI para uso além de determinado número de mensagens. Esses
+achados indicam que, embora modelos de linguagem de grande porte
+produzam respostas mais naturais, ainda apresentam risco de imprecisão,
+o que reforça a necessidade de revisão institucional das respostas. Assim, LLM/RAG e classificadores leves podem ser vistos como abordagens complementares, e não excludentes.
+
+Os trabalhos analisados demonstram que o uso de chatbots no contexto
+acadêmico apresenta resultados positivos quanto à automação do
+atendimento e à melhoria da comunicação institucional. Nesse contexto, o
+presente trabalho busca contribuir com uma solução voltada
+especificamente ao atendimento da Secretaria Acadêmica do IFSC -- Câmpus
+Garopaba, diferenciando-se dos trabalhos citados por adotar um framework
+leve (Flask) combinado a um módulo de PLN também leve, baseado em similaridade textual (TF-IDF) e busca por palavras-chave, que dispensa modelos de linguagem de grande porte, e por incorporar um painel de controle que supre a lacuna de métricas
+identificada no atendimento atual via WhatsApp, recurso que os demais
+trabalhos relacionados não detalham como ferramenta de acompanhamento
+administrativo da secretaria.
+
+\section{Entrevista e Levantamento de Requisitos}\label{sec:entrevista}
+
+Em meados de agosto de 2026, foi realizado o levantamento de requisitos
+junto ao servidor responsável pela Secretaria Acadêmica do IFSC -- Câmpus
+Garopaba, profissional que atua diretamente no atendimento presencial e
+pelo WhatsApp institucional do setor. O processo ocorreu de forma
+iterativa, por meio de conversas presenciais e trocas de mensagens via
+WhatsApp, utilizadas tanto para mapear as demandas mais frequentes da
+comunidade quanto para esclarecer regras acadêmicas e apresentar as
+versões intermediárias do chatbot ao longo do desenvolvimento.
+
+Segundo o servidor, o atendimento via WhatsApp exige múltiplas trocas de
+mensagens para cada solicitação e não ocorre de forma instantânea, pois o
+canal concorre com outras rotinas administrativas. Além disso, o setor
+não dispõe de registros sobre o volume diário de atendimentos, a taxa de
+conclusão ou a natureza dos assuntos tratados.
+
+A partir desse levantamento, identificaram-se cinco perguntas
+recorrentes enviadas pela comunidade, que foram convertidas nos
+requisitos funcionais do protótipo e vinculadas às respectivas soluções
+no sistema:
+
+\begin{itemize}
+  \item \textbf{R1 -- ``Quais cursos têm no IFSC?''} Atendido pela
+  opção \textit{Cursos ofertados} no submenu da Secretaria (opção 1.2) e
+  pela intenção correspondente no módulo de texto livre, que direciona o
+  usuário à página oficial de cursos do câmpus e ao perfil institucional;
+  \item \textbf{R2 -- ``Como faço para trancar ou cancelar minha
+  matrícula?''} Atendido pela opção \textit{Requerimento} (opção 1.1) e
+  pela intenção de requerimentos em texto livre, que orienta o estudante
+  a protocolar a solicitação no sistema de Requerimento Online;
+  \item \textbf{R3 -- ``Como faço para transferência de curso?''}
+  Incorporado ao fluxo de solicitações acadêmicas formais da opção
+  \textit{Requerimento} (opção 1.1) e ao encaminhamento para atendimento
+  humano (opção 4), permitindo orientar sobre o protocolo eletrônico ou
+  transferir casos específicos de movimentação acadêmica;
+  \item \textbf{R4 -- ``Minha filha(o) precisa sair mais cedo, você pode
+  liberar?''} Atendido pela opção \textit{Coordenação/Assistência
+  Estudantil} no menu principal (opção 3) e pela intenção específica no
+  classificador de texto livre, que informa os telefones e o e-mail da
+  Coordenadoria Pedagógica responsável pela liberação;
+  \item \textbf{R5 -- ``Como faço para saber se fui aprovado?''}
+  Atendido pela opção \textit{Cursos com inscrições em aberto} (opção
+  1.3) e pela intenção de processos seletivos no texto livre, que
+  fornece o acesso direto ao Sistema de Ingresso do IFSC para consulta
+  de editais e resultados, complementado pela opção de atendente humano
+  para dúvidas individuais.
+\end{itemize}
+
+Com base nessas demandas e nas necessidades de gestão identificadas pelo
+servidor, definiram-se os seguintes \textbf{Requisitos Funcionais (RF)} e
+\textbf{Requisitos Não Funcionais (RNF)} para o protótipo:
+
+\begin{itemize}
+  \item \textbf{RF1:} Conduzir o atendimento por meio de menus
+  hierárquicos numerados com opção universal de retorno ao início;
+  \item \textbf{RF2:} Interpretar perguntas digitadas em texto livre por
+  classificação de intenções, utilizando busca por palavras-chave como
+  contingência;
+  \item \textbf{RF3:} Encaminhar o usuário aos canais de atendimento
+  humano da Secretaria quando a dúvida fugir às respostas automatizadas;
+  \item \textbf{RF4:} Registrar cada interação no banco de dados com
+  protocolo, data e hora, mensagem, intenção reconhecida e avaliação de
+  satisfação;
+  \item \textbf{RF5:} Disponibilizar um painel administrativo autenticado
+  para consulta de métricas, triagem de status e exportação de dados;
+  \item \textbf{RNF1 (Privacidade):} Não exigir autenticação nem coletar
+  dados pessoais identificáveis (nome, CPF ou matrícula) dos usuários do
+  chat, exibindo aviso de registro na tela inicial;
+  \item \textbf{RNF2 (Desempenho e Leveza):} Executar a classificação
+  textual localmente em milissegundos, sem depender de GPUs ou APIs
+  externas pagas;
+  \item \textbf{RNF3 (Portabilidade):} Operar via navegador web de forma
+  responsiva, permitindo acesso tanto em computadores quanto em
+  dispositivos móveis.
+\end{itemize}
+
+\section{Metodologia}\label{sec:metodologia}
+
+Este trabalho caracteriza-se como uma pesquisa de natureza aplicada, voltada à resolução de um problema real da Secretaria Acadêmica do IFSC -- Câmpus Garopaba, e de caráter exploratório, ao investigar a viabilidade de uma arquitetura leve de chatbot no contexto educacional. Adota-se uma abordagem quantitativa e qualitativa, combinando métricas de desempenho e volume de atendimentos com a análise de erros e a percepção de uso no setor. Para tanto, empregaram-se como instrumentos a entrevista de levantamento de requisitos, um conjunto de 52 mensagens inéditas de teste, os registros do painel de controle e o parecer do servidor após a validação do protótipo, conduzidos ao longo de seis etapas sequenciais:
+
+\begin{itemize}
+  \item \textbf{1. Pesquisa bibliográfica:} revisão de literatura sobre
+  chatbots, Processamento de Linguagem Natural (TF-IDF e similaridade de
+  cosseno), framework Flask e soluções correlatas aplicadas a
+  secretarias acadêmicas (Seções~\ref{sec:conceitos}
+  e~\ref{sec:trabalhos});
+
+  \item \textbf{2. Entrevista e levantamento de requisitos:} encontros
+  presenciais e interações via WhatsApp, em meados de agosto de 2026,
+  com o servidor responsável pelo atendimento da Secretaria Acadêmica do
+  IFSC Garopaba, definindo os requisitos funcionais e a base inicial de
+  conhecimento (Seção~\ref{sec:entrevista});
+
+  \item \textbf{3. Mapeamento dos processos institucionais:} modelagem
+  em fluxogramas do caminho percorrido pelo estudante no site do IFSC
+  para justificar ausência, inscrever-se em cursos e efetivar matrícula
+  (Figuras~\ref{fig:justificativa} a~\ref{fig:matricula}), servindo de
+  base para sintetizar as respostas do chatbot;
+
+  \item \textbf{4. Desenvolvimento do protótipo e do painel:}
+  implementação incremental da aplicação web em Python com Flask,
+  integrando o fluxo guiado por menus, o módulo de texto livre com PLN e
+  palavras-chave, o registro de demandas em SQLite e o painel
+  administrativo (Seção~\ref{sec:desenvolvimento});
+
+  \item \textbf{5. Avaliação quantitativa:} execução de testes
+  controlados com 52 mensagens inéditas para comparar a taxa de acerto
+  entre o modo restrito a palavras-chave e o modo com PLN em diferentes
+  limiares de similaridade, seguida da análise de erros
+  (Seção~\ref{sec:resultados});
+
+  \item \textbf{6. Validação exploratória e com o servidor:}
+  disponibilização do protótipo hospedado online para testes piloto com
+  a autora e voluntários, seguida de apresentação funcional ao servidor
+  da Secretaria Acadêmica para coleta de parecer qualitativo e ajustes
+  de usabilidade (Seção~\ref{sec:resultados}).
+\end{itemize}
+  
+Complementarmente à revisão bibliográfica, realizou-se uma observação
+exploratória informal de dois chatbots institucionais em operação -- o
+da Pontifícia Universidade Católica (PUC) e o da clínica Ortoimagem de
+Tubarão -- nos dias 9 e 10 de setembro de 2026. A inspeção foi conduzida
+a partir de quatro critérios práticos: (i) quantidade e clareza das
+opções do menu inicial; (ii) suporte ou limitação diante de texto livre;
+(iii) validação de dados informados pelo usuário (como CPF); e
+(iv) continuidade do fluxo e encaminhamento a atendente humano. No teste
+realizado em 09/09/2026, o chatbot da PUC interrompeu a navegação no
+meio da conversa, deixando de exibir opções para prosseguir, embora em
+um novo teste realizado no dia seguinte (10/09/2026) tenha operado
+normalmente até a conclusão do atendimento, indicando tratar-se de uma
+indisponibilidade pontual. Já o chatbot da Ortoimagem apresentou fluxo
+estável em todas as etapas, validando corretamente o CPF informado e
+concluindo a solicitação de forma autônoma, sem exigir transferência
+para atendente humano. Essa observação prática orientou o desenho
+híbrido do protótipo deste trabalho, priorizando menus objetivos com
+opção explícita de retorno ao início (\texttt{0} ou \texttt{menu}) para
+evitar becos sem saída na navegação, aliados à interpretação de texto
+livre e à transferência assistida quando necessário.
+
+O mapeamento mencionado na terceira etapa resultou em três diagramas
+distintos, correspondentes aos processos mais recorrentes identificados
+na entrevista com a Secretaria Acadêmica (Seção~\ref{sec:entrevista}).
+
+O primeiro diagrama (Figura~\ref{fig:justificativa}) descreve o processo de \textbf{justificativa de
+ausência escolar}: o aluno deve providenciar um documento comprobatório,
+acessar o site do IFSC Câmpus Garopaba, localizar a página de Registro
+Acadêmico e Secretaria e, a partir dali, optar por enviar o requerimento
+por meio do sistema de Requerimento Online ou por e-mail, anexando o
+documento em ambos os casos, para então aguardar a análise da secretaria
+e a notificação do resultado.
+
+\begin{figure}[H]
+  \centering
+  \caption{Processo atual de justificativa de ausência no site do IFSC}
+  \label{fig:justificativa}
+  \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{fluxo_justificativa_ausencia.png}
+  \fonteautora
+\end{figure}
+
+
+O segundo diagrama (Figura~\ref{fig:inscricao}) detalha o processo de \textbf{inscrição em um curso}
+pelo Sistema de Ingresso do IFSC: leitura do edital, acesso ao sistema,
+seleção do câmpus e do curso, cadastro ou atualização de dados pessoais,
+preenchimento de questionário socioeconômico e de cotas, confirmação da
+inscrição e conferência do comprovante -- um processo com mais de quinze
+etapas até a confirmação efetiva da inscrição.
+
+\begin{figure}[H]
+  \centering
+  \caption{Processo atual de inscrição em curso pelo Sistema de Ingresso}
+  \label{fig:inscricao}
+  \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{fluxo_inscricao_curso.png}
+  \fonteautora
+\end{figure}
+
+
+O terceiro diagrama (Figura~\ref{fig:matricula}) amplia esse fluxo até a \textbf{efetivação da
+matrícula}, cobrindo desde a consulta aos cursos ofertados e a
+verificação de editais abertos até a etapa de seleção (sorteio, prova ou
+sistemas unificados, conforme o edital), a divulgação do resultado, a
+convocação para matrícula, o envio e a análise da documentação exigida, e a confirmação final da matrícula.
+
+
+
+Esse mapeamento evidencia que, mesmo quando a informação já está
+disponível nos sistemas oficiais do IFSC, o caminho até ela é longo e
+pouco intuitivo para quem não está familiarizado com a estrutura do
+site institucional -- reforçando a relevância de um chatbot capaz de
+sintetizar essas etapas em respostas diretas e objetivas.
+
+\begin{figure}[H]
+  \centering
+  \caption{Processo atual do curso até a efetivação da matrícula}
+  \label{fig:matricula}
+  \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{fluxo_curso_matricula.png}
+  \fonteautora
+\end{figure}
+
+
+\section{Desenvolvimento do Chatbot}\label{sec:desenvolvimento}
+
+O chatbot foi desenvolvido em Python, utilizando o framework Flask para o
+gerenciamento das rotas e da interface web de conversação. A lógica de
+atendimento foi definida a partir de um diagrama de fluxo (Figura~\ref{fig:fluxo_chatbot}),
+elaborado ainda na fase de modelagem, que orienta toda a navegação do
+usuário dentro do sistema. Nas subseções seguintes, são descritos a arquitetura e as tecnologias empregadas, a interface e a comunicação com o servidor, a persistência dos dados e o controle de acesso e, em seguida, o próprio fluxo de atendimento: o fluxo guiado por menus, o tratamento de texto livre, o encerramento do atendimento e o painel de controle de demandas.
+
+\begin{figure}[H]
+  \centering
+  \caption{Fluxo de decisão do chatbot da Secretaria Acadêmica}
+  \label{fig:fluxo_chatbot}
+  \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{fluxo_chatbot.png}
+  \fonteautora
+\end{figure}
+
+\subsection{Arquitetura e Tecnologias Utilizadas}\label{sec:arquitetura}
+
+O protótipo foi organizado em camadas com responsabilidades bem separadas,
+conforme ilustrado na Figura~\ref{fig:arquitetura}. Na camada de apresentação,
+o aluno e o atendente interagem por meio do navegador, em páginas escritas em
+HTML, CSS e JavaScript. Essas páginas se comunicam com o servidor,
+desenvolvido com o framework Flask, que recebe as requisições, aciona o núcleo
+do chatbot e registra cada interação no banco de dados. O núcleo do chatbot
+concentra a lógica de atendimento (estado da conversa, menus e ordem de
+prioridade na interpretação das mensagens) e consulta dois componentes: o
+módulo de conteúdo, que reúne os textos das respostas, os menus e as
+palavras-chave, e o módulo de PLN, responsável por classificar a intenção das
+mensagens em texto livre. Essa separação faz com que o núcleo do chatbot não
+dependa do canal de atendimento: ele recebe apenas um identificador de usuário
+e o texto da mensagem e devolve a resposta, o que permitiria reaproveitá-lo,
+em trabalhos futuros, em outros canais, como o WhatsApp, bastando criar uma
+nova rota no servidor.
+
+\begin{figure}[H]
+  \centering
+  \caption{Arquitetura do protótipo do chatbot e do painel de controle}
+  \label{fig:arquitetura}
+  \includegraphics[width=0.92\textwidth]{arquitetura_sistema.png}
+  \fonteautora
+\end{figure}
+
+O desenvolvimento utilizou a linguagem Python e priorizou, desde o início, o
+uso de poucas dependências externas. A única biblioteca que precisa ser
+instalada é o Flask (versão 3 ou superior), que fornece o servidor web, o
+roteamento das requisições, o gerenciamento de sessão e o mecanismo de
+\textit{templates} Jinja2, usado para gerar as páginas do painel. A biblioteca
+Werkzeug, instalada junto com o Flask, é utilizada para o armazenamento seguro
+de senhas. Todo o restante vem da biblioteca padrão do Python: o módulo
+\texttt{sqlite3}, para o banco de dados; \texttt{csv} e \texttt{io}, para a
+exportação dos dados; e \texttt{unicodedata}, \texttt{re}, \texttt{math} e
+\texttt{collections}, para o tratamento de texto e o cálculo do classificador
+de intenções. O \textit{front-end} foi escrito em HTML, CSS e JavaScript puros,
+sem frameworks nem bibliotecas externas, usando a função
+\texttt{fetch} do navegador para trocar mensagens em formato JSON com o
+servidor. Essa escolha mantém o sistema leve, simples de instalar e executável
+em computadores com restrições de segurança, que costumam bloquear bibliotecas
+com arquivos compilados -- razão pela qual o classificador de intenções foi
+implementado em Python puro, em vez de utilizar bibliotecas de aprendizado
+de máquina como o \textit{scikit-learn}.
+
+Nesta etapa do projeto, adotou-se um classificador leve baseado em
+TF-IDF e similaridade de cosseno, solução que poderá ser complementada
+em evoluções futuras por arquiteturas de \textit{Retrieval-Augmented
+Generation} (RAG) -- técnica que permite a um modelo de inteligência
+artificial consultar documentos e manuais da própria instituição antes
+de formular uma resposta, ampliando o alcance do atendimento.  A adoção desse classificador nesta fase inicial
+fundamenta-se em quatro critérios práticos do projeto: (i)
+\textbf{precisão institucional}, garantindo que respostas sobre editais e
+normas do IFSC sejam fixas e previamente revisadas pela Secretaria; (ii)
+\textbf{proteção de dados (LGPD)}, processando as mensagens localmente
+sem envio de informações dos estudantes a serviços externos; (iii)
+\textbf{leveza de infraestrutura}, executando integralmente em Python
+puro sem exigir GPUs ou servidores dedicados; e (iv) \textbf{evolução
+gradual}, uma vez que o objetivo prioritário desta primeira entrega é
+estruturar o atendimento e gerar métricas no painel de controle. Os
+dados coletados pelo painel (assuntos mais demandados, perguntas sem
+resposta e atendimentos não resolvidos) indicarão quais conteúdos
+institucionais devem ser organizados primeiro, servindo de base para
+incorporar o RAG de forma complementar em etapas posteriores, sem
+necessidade de alterar o núcleo do chatbot. O Quadro~\ref{quad:modulos} resume a
+responsabilidade de cada arquivo do projeto.
+
+\begin{quadro}[H]
+  \centering
+  \caption{Principais arquivos do protótipo e suas responsabilidades}
+  \label{quad:modulos}
+  \small
+  \begin{tabular}{|p{0.36\textwidth}|p{0.54\textwidth}|}
+    \hline
+    \textbf{Arquivo} & \textbf{Responsabilidade} \\ \hline
+    \texttt{app.py} & Servidor Flask: rotas do chat, do feedback e do painel,
+    exportação de dados e autenticação \\ \hline
+    \texttt{bot.py} & Núcleo do chatbot: estado da conversa, menus e ordem de
+    prioridade na interpretação das mensagens \\ \hline
+    \texttt{content.py} & Textos das respostas, menus e lista de palavras-chave \\ \hline
+    \texttt{nlu/classifier.py} & Classificador de intenções (TF-IDF e
+    similaridade de cosseno) \\ \hline
+    \texttt{nlu/training\_data.py} & Frases de exemplo de cada intenção \\ \hline
+    \texttt{db.py} & Acesso ao banco SQLite: demandas, feedback, estatísticas e
+    login \\ \hline
+    \texttt{templates/} & Páginas HTML: conversa, login, painel e detalhe da
+    demanda \\ \hline
+  \end{tabular}
+  \fonteautora
+\end{quadro}
+
+\subsection{Interface Web e Comunicação com o Servidor}\label{sec:api}
+
+A interface de conversa é uma única página web, com uma janela de mensagens, um
+campo de texto e um seletor que permite ligar ou desligar o modo com PLN
+durante a conversa -- recurso criado para comparar os dois comportamentos nos
+testes. Na primeira visita, o navegador gera um identificador aleatório e o guarda no armazenamento local (\textit{localStorage}), de modo que a mesma pessoa mantém o identificador ao recarregar a página ou reabrir o navegador, exceto se limpar os dados do navegador, usar uma janela anônima ou trocar de dispositivo. O sistema não solicita \textit{login}, nome ou
+matrícula ao aluno, de modo que nenhum dado pessoal é coletado além do que o
+próprio usuário escreve nas mensagens.
+
+A comunicação com o servidor ocorre por requisições HTTP com dados em formato
+JSON, por meio das rotas resumidas no Quadro~\ref{quad:rotas}. Ao abrir a
+página, o navegador solicita as boas-vindas à rota \texttt{/start}; a cada
+mensagem enviada, chama a rota \texttt{/chat}, que devolve a resposta do
+chatbot juntamente com a intenção reconhecida, o grau de confiança, o modo de
+operação, o número de protocolo da demanda e a indicação de se a pergunta de
+satisfação deve ser exibida; e, quando o usuário responde a essa pergunta, o
+resultado é enviado à rota \texttt{/feedback}. O servidor valida as
+requisições, rejeitando mensagens vazias ou sem identificador de usuário. O
+botão ``Falar com atendente'', exibido quando o usuário informa que a dúvida não
+foi sanada, envia ao servidor um comando interno, reconhecido em qualquer ponto
+da conversa -- diferentemente da opção 4 do menu, que só é reconhecida no menu
+principal.
+
+\begin{quadro}[H]
+  \centering
+  \caption{Rotas do servidor Flask ($^{*}$ exigem autenticação)}
+  \label{quad:rotas}
+  \small
+  \begin{tabular}{|p{0.30\textwidth}|p{0.11\textwidth}|p{0.43\textwidth}|}
+    \hline
+    \textbf{Rota} & \textbf{Método} & \textbf{Função} \\ \hline
+    \texttt{/} & GET & Página de conversa com o chatbot \\ \hline
+    \texttt{/start} & POST & Inicia a conversa e devolve as boas-vindas e o menu
+    principal \\ \hline
+    \texttt{/chat} & POST & Recebe a mensagem, devolve a resposta e registra a
+    demanda \\ \hline
+    \texttt{/feedback} & POST & Registra se a dúvida foi resolvida \\ \hline
+    \texttt{/admin/login} e \texttt{/admin/logout} & GET e POST & Entrada e
+    saída do atendente \\ \hline
+    \texttt{/admin}$^{*}$ & GET & Painel: indicadores, filtros e fila de demandas \\ \hline
+    \texttt{/admin/demanda/<id>}$^{*}$ & GET e POST & Detalhe da demanda;
+    alteração de status e parecer \\ \hline
+    \texttt{/admin/export}$^{*}$ & GET & Exportação das demandas em CSV \\ \hline
+  \end{tabular}
+  \fonteautora
+\end{quadro}
+
+O núcleo do chatbot mantém, em memória, o ponto do menu em que cada usuário se
+encontra (menu principal ou submenu da Secretaria), o que permite interpretar
+corretamente os números digitados em cada contexto. Como esse estado fica
+apenas em memória, ele é reiniciado quando o servidor é reiniciado -- uma
+limitação aceitável para o protótipo, mas que precisaria ser tratada em um sistema em produção. Além disso, ao abrir a página o chatbot sempre exibe a mensagem de boas-vindas, sem recarregar as mensagens da conversa anterior, embora todas as interações permaneçam gravadas no banco de dados, associadas ao identificador do usuário.
+
+\subsection{Persistência de Dados e Controle de Acesso}\label{sec:dados}
+
+Todas as interações são gravadas em um banco de dados SQLite, armazenado em um
+único arquivo local e acessado pelo módulo \texttt{sqlite3} da biblioteca
+padrão do Python, sem uso de mapeamento objeto-relacional. O SQLite dispensa a
+instalação de um servidor de banco de dados, o que simplifica a implantação do
+protótipo; e, como o acesso aos dados foi isolado em um único módulo, uma
+eventual migração para um sistema gerenciador mais robusto, como PostgreSQL ou
+MySQL, exigiria poucas mudanças no restante da aplicação. O banco possui duas
+tabelas: \texttt{demandas}, em que cada mensagem trocada com o chatbot gera um
+registro (Quadro~\ref{quad:demandas}), e \texttt{usuarios}, que guarda as
+credenciais dos atendentes autorizados a acessar o painel. Os valores
+informados pelos usuários são sempre repassados ao banco como parâmetros das
+consultas, e não concatenados ao texto SQL, o que protege o sistema contra
+injeção de SQL. Quando novos campos foram incorporados ao longo do
+desenvolvimento (como a intenção detectada, o modo de operação e a resposta de
+satisfação), foi implementada uma migração leve, que adiciona as colunas
+ausentes ao iniciar o sistema e preserva os registros já existentes.
+
+\begin{quadro}[H]
+  \centering
+  \caption{Campos da tabela \texttt{demandas}}
+  \label{quad:demandas}
+  \small
+  \begin{tabular}{|p{0.34\textwidth}|p{0.56\textwidth}|}
+    \hline
+    \textbf{Campo} & \textbf{Descrição} \\ \hline
+    \texttt{id} & Número de protocolo da demanda \\ \hline
+    \texttt{user\_id} & Identificador aleatório da sessão de conversa \\ \hline
+    \texttt{mensagem}, \texttt{resposta\_bot} & Texto enviado pelo usuário e
+    resposta apresentada pelo chatbot \\ \hline
+    \texttt{data\_hora} & Data e hora do registro \\ \hline
+    \texttt{modo} & Modo de operação (com PLN ou somente palavras-chave) \\ \hline
+    \texttt{intent\_detectado}, \texttt{confianca} & Intenção reconhecida e
+    grau de similaridade (de 0 a 1), quando há \\ \hline
+    \texttt{resolvido\_pelo\_usuario} & Resposta à pergunta de satisfação (Sim
+    ou Não) \\ \hline
+    \texttt{status} & Pendente, Em análise ou Resolvido \\ \hline
+    \texttt{parecer}, \texttt{atendente} & Observação registrada e responsável
+    pela atualização \\ \hline
+  \end{tabular}
+  \fonteautora
+\end{quadro}
+
+O acesso ao painel da Secretaria é restrito exclusivamente a servidores
+autenticados. As páginas administrativas são protegidas por verificação
+de sessão: quem tenta acessá-las sem estar autenticado é redirecionado à
+tela de login. As senhas não são armazenadas em texto puro, mas sob a
+forma de \textit{hash} gerado pela biblioteca Werkzeug. Para evitar
+credenciais fracas em produção, o sistema não cria mais usuários com
+senha padrão: o cadastro de administradores é realizado explicitamente
+pelo utilitário de linha de comando \texttt{criar\_admin.py}, que exige
+senhas com no mínimo 12 caracteres e bloqueia explicitamente senhas
+inseguras conhecidas (como \texttt{admin123}). Da mesma forma, a sessão
+do atendente é assinada com uma chave secreta carregada da variável de
+ambiente \texttt{SECRET\_KEY} ou gerada de forma aleatória na primeira
+execução (\texttt{.secret\_key}), sendo encerrada no \textit{logout}. Na
+instância hospedada no PythonAnywhere, o acesso administrativo foi
+configurado por meio do script \texttt{criar\_admin.py} e o modo de
+depuração (\texttt{FLASK\_DEBUG}) permanece desativado.
+
+Quanto à privacidade dos usuários, em alinhamento ao princípio da
+minimização da Lei Geral de Proteção de Dados Pessoais -- LGPD
+(Lei n\textsuperscript{o}~13.709/2018) \cite{brasil2018}, o sistema não
+solicita login, nome completo, CPF, matrícula nem e-mail, registrando
+apenas o identificador aleatório do navegador e o texto das mensagens. Como
+o campo aberto permite que o usuário envie dados pessoais por iniciativa
+própria, a mensagem de boas-vindas exibe um aviso explícito informando
+que as interações são registradas para melhoria do atendimento e
+orientando a não informar dados sensíveis, ficando prevista para a
+implantação definitiva a definição formal da finalidade e do prazo de
+retenção dos registros.
+
+\subsection{Fluxo Guiado por Menus}
+
+Ao iniciar a conversa, o usuário recebe uma mensagem de boas-vindas
+seguida do menu principal, com quatro opções: (1) Secretaria/Registro
+Acadêmico, (2) CERE, (3) Assistência Estudantil e (4) Falar com
+atendente. A opção de Secretaria/Registro Acadêmico direciona a um
+submenu específico, com respostas sobre requerimento eletrônico, cursos
+ofertados e inscrições em aberto -- assuntos identificados como os mais
+recorrentes na entrevista com a Secretaria (Seção~\ref{sec:entrevista}). As demais opções do
+menu principal retornam informações de contato (telefone e e-mail) dos
+respectivos setores ou encaminham o usuário para um atendente humano,
+informando o horário de atendimento. Ao final de cada resposta, o
+sistema exibe a instrução \textit{``Digite 0 para voltar ao menu
+principal''}, permitindo que o usuário continue navegando sem reiniciar a
+conversa. A Figura~\ref{fig:telas} apresenta as telas do chatbot nesse fluxo.
+
+\begin{figure}[H]
+  \centering
+  \caption{Telas do chatbot no fluxo guiado por menus: (a) mensagem de boas-vindas e menu principal; (b) submenu da Secretaria Acadêmica/Registro Acadêmico; (c) resposta da opção CERE, com a pergunta de satisfação; (d) resposta da opção Coordenação/Assistência Estudantil}
+  \label{fig:telas}
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.97\linewidth]{tela_principal.png}}}\\[3pt]
+    {\small (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.97\linewidth]{tela_opcao_1.png}}}\\[3pt]
+    {\small (b)}
+  \end{minipage}
+
+  \vspace{1.2em}
+
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.97\linewidth]{tela_opcao_2.png}}}\\[3pt]
+    {\small (c)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.97\linewidth]{tela_opcao_3.png}}}\\[3pt]
+    {\small (d)}
+  \end{minipage}
+  \fonteautora
+\end{figure}
+
+
+\subsection{Tratamento de Texto Livre}\label{sec:textolivre}
+
+Quando o usuário prefere escrever sua dúvida com as próprias palavras, em
+vez de digitar os números do menu, o sistema aciona o módulo de
+interpretação de texto livre. Para permitir comparar o desempenho do
+sistema durante os testes, a tela do chat conta com um botão que alterna
+entre dois modos de funcionamento: o modo \textit{apenas com
+palavras-chave} (mais simples) e o modo \textit{com PLN} (mais
+inteligente). Em qualquer um dos modos, comandos numéricos do menu e a
+palavra ``menu'' têm prioridade absoluta e são atendidos imediatamente.
+
+No modo \textbf{com PLN} (padrão do sistema), o chatbot segue cinco
+etapas em sequência para descobrir o que o usuário deseja:
+
+\begin{enumerate}
+  \item \textbf{Normalizar:} o sistema limpa o texto digitado,
+  convertendo todas as letras para minúsculas, removendo acentos e
+  separando a frase tanto em palavras isoladas quanto em pares de
+  palavras vizinhas;
+  \item \textbf{Vetorizar:} a mensagem limpa é transformada em uma ficha
+  numérica (vetor TF-IDF, explicado na Seção~\ref{sec:pln}), dando mais
+  peso às palavras que realmente identificam o assunto;
+  \item \textbf{Comparar com as 141 frases:} o vetor da mensagem é
+  comparado, pela similaridade de cosseno, com todas as 141 frases de
+  exemplo previamente cadastradas no sistema, organizadas em 13
+  intenções (seis respostas informativas, pedido de atendente, quatro
+  tipos de saudação, agradecimento e despedida);
+  \item \textbf{Aplicar o limiar de 0,30:} o sistema verifica qual frase
+  de exemplo teve a maior nota de semelhança; se essa nota for igual ou
+  superior a $0{,}30$ (nível mínimo de confiança), o chatbot assume aquela
+  intenção e envia a resposta correspondente;
+  \item \textbf{Usar palavras-chave como reserva:} caso a semelhança
+  fique abaixo de $0{,}30$ -- indicando que o classificador não teve
+  certeza suficiente --, o sistema recorre automaticamente à busca por
+  43 palavras-chave cadastradas (como ``matrícula'', ``diploma'' ou
+  ``curso''). Se nenhuma palavra-chave for encontrada, o bot informa que
+  não compreendeu e reapresenta o menu principal.
+\end{enumerate}
+
+Já quando o botão da interface está configurado no modo \textbf{apenas
+com palavras-chave}, o sistema pula as etapas de vetorização e
+comparação (passos 2 a 4) e vai direto da normalização para a busca pelas
+43 palavras-chave. Na prática, o modo com PLN consegue entender frases
+variadas mesmo sem palavras exatas -- por exemplo, reconhece que
+``não pude ir à aula por doença'' trata de justificativa de ausência, além
+de responder a cumprimentos como ``bom dia'' e ``obrigada'' --,
+enquanto o modo simples exige que uma das palavras cadastradas apareça
+exatamente na frase.
+
+A base de exemplos é carregada na memória assim que o servidor inicia,
+sem necessidade de treinamento demorado, o que permite ampliar o
+vocabulário do robô apenas editando o arquivo de frases. Além disso, para
+evitar respostas longas demais, dúvidas muito frequentes ganharam
+atalhos diretos: enquanto pedidos gerais de requerimento exibem a lista
+completa de serviços da Secretaria (opção 1.1), perguntas sobre faltas
+acionam uma intenção exclusiva que já entrega o passo a passo resumido da
+justificativa de ausência. Por fim, para ajudar usuários pouco
+habituados a chatbots, o menu inicial orienta que é possível escrever
+apenas palavras-chave diretas -- como ``matrícula'' em vez de uma frase
+completa.
+
+\subsection{Encerramento do Atendimento}
+
+Após uma resposta informativa -- isto é, uma informação efetivamente
+fornecida, e não apenas a abertura de um menu, uma saudação ou um pedido
+de atendente --, o chatbot pergunta ao usuário se a dúvida ou o
+questionamento apresentado foi sanado, oferecendo duas opções de resposta:
+sim ou não. A pergunta é feita somente nesses casos para que a taxa de
+resolução não seja distorcida por interações em que ela não faria sentido,
+como cumprimentos e agradecimentos. Caso o usuário responda que sim, o
+sistema agradece o retorno e o atendimento é encerrado. Caso responda que
+não, o sistema registra a resposta, lamenta não ter ajudado e exibe o
+botão ``Falar com atendente'', que transfere o usuário para o atendimento
+humano e informa o horário de funcionamento (das 8h às 20h, de segunda a
+sexta-feira) -- de forma equivalente ao que hoje ocorre por WhatsApp,
+porém de maneira registrada. A Figura~\ref{fig:atendente} mostra a mensagem exibida ao usuário nessa transferência, e a pergunta de satisfação, com os botões \textit{Sim} e \textit{Não}, pode ser vista nas Figuras~\ref{fig:telas}(c) e~\ref{fig:telas}(d). Todas essas interações são registradas no painel de controle, descrito na Seção~\ref{sec:painel}.
+
+\begin{figure}[H]
+  \centering
+  \caption{Resposta do chatbot ao pedido de atendimento humano (opção 4 do menu principal)}
+  \label{fig:atendente}
+  {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.85\columnwidth]{tela_opcao_4.png}}}
+  \fonteautora
+\end{figure}
+
+
+\subsection{Painel de Controle de Demandas}\label{sec:painel}
+
+O painel de controle foi criado para suprir a lacuna de métricas identificada
+na entrevista com a Secretaria (Seção~\ref{sec:entrevista}): até então, não
+havia como saber quantos atendimentos eram realizados, quantos eram concluídos
+e sobre quais assuntos. Ele foi desenvolvido dentro da própria aplicação Flask
+do chatbot, e não como um sistema à parte, de modo que os dois compartilham o
+mesmo servidor e o mesmo banco de dados SQLite. A construção seguiu quatro
+passos. Primeiro, definiu-se o que registrar: cada mensagem enviada ao chatbot
+gera uma \textit{demanda}, com número de protocolo, data e hora, texto da
+mensagem, resposta apresentada, modo de operação, intenção reconhecida e
+resposta do usuário à pergunta de satisfação (Quadro~\ref{quad:demandas}).
+Segundo, foram criadas, no módulo de acesso a dados, as funções para registrar,
+listar, filtrar, atualizar e contar demandas e para calcular a taxa de
+resolução por modo de operação. Terceiro, foram implementadas as rotas
+administrativas e as páginas do painel, geradas por \textit{templates} Jinja2 e
+mantidas na mesma identidade visual do chat (o verde institucional). Por fim,
+o acesso foi protegido por autenticação, conforme descrito na
+Seção~\ref{sec:dados}.
+
+O painel é composto por três telas, resumidas no Quadro~\ref{quad:painel}.
+Toda demanda nasce com o status \textit{Pendente}; o atendente a abre, analisa e
+a classifica como \textit{Em análise} ou \textit{Resolvido}, registrando um
+parecer que fica gravado junto com o nome do atendente responsável. Quando a
+interação foi feita por navegação direta no menu, a coluna de intenção exibe
+apenas ``menu'', pois nesses casos o classificador não é acionado.
+
+\begin{quadro}[H]
+  \centering
+  \caption{Telas do painel de controle e seus componentes}
+  \label{quad:painel}
+  \small
+  \begin{tabular}{|p{0.20\textwidth}|p{0.70\textwidth}|}
+    \hline
+    \textbf{Tela} & \textbf{Componentes} \\ \hline
+    Login & Formulário com usuário e senha; mensagem de erro quando as
+    credenciais são inválidas. \\ \hline
+    Fila de demandas (tela principal) &
+    Cabeçalho com a saudação ao atendente e o botão de saída;
+    quatro cartões de indicadores (total de demandas, pendentes, em análise e
+    resolvidas); três cartões com a taxa de resolução informada pelos usuários
+    (geral, modo com PLN e modo apenas com palavras-chave), com o percentual,
+    o número de respostas \textit{sim} e \textit{não} e o total de avaliações,
+    filtros por status e botão para exportar os dados em CSV; e tabela com
+    protocolo, data e hora, identificador do usuário, mensagem, intenção
+    reconhecida (com a confiança do classificador), indicação se a dúvida foi
+    resolvida, status (em etiqueta colorida), atendente e link para abrir a
+    demanda. \\ \hline
+    Detalhe da demanda & Dados completos da interação (usuário, data e hora,
+    mensagem, resposta do chatbot, intenção reconhecida e resposta de
+    satisfação) e formulário de análise, com seleção de status, campo de texto
+    para o parecer e botão de salvar, que registra o atendente logado como
+    responsável e retorna à fila. \\ \hline
+  \end{tabular}
+  \fonteautora
+\end{quadro}
+
+\IfFileExists{figures/painel_controle.png}{%
+A Figura~\ref{fig:painel} apresenta a tela principal do painel.
+
+\begin{figure}[H]
+  \centering
+  \caption{Painel de controle de demandas do chatbot}
+  \label{fig:painel}
+  \includegraphics[width=\textwidth]{painel_controle.png}
+  \fonteautora
+\end{figure}
+}{}
+
+A exportação em CSV reúne, para cada demanda, o protocolo, a data e hora, o
+identificador do usuário, a mensagem, a resposta do chatbot, o modo de
+operação, a intenção detectada e sua confiança, a resposta de satisfação, o
+status, o parecer e o atendente, permitindo análises posteriores fora da
+aplicação, como a comparação entre os modos com e sem PLN. Assim, o painel
+permite à Secretaria Acadêmica visualizar, pela primeira vez, dados como o
+volume de atendimentos realizados, a proporção de dúvidas resolvidas pelo
+chatbot segundo os próprios usuários e os assuntos mais demandados pelos
+estudantes.
+O código-fonte completo do protótipo e do painel de controle está
+disponível em repositório público\footnote{\url{https://github.com/marilia79/chatbot}}. O protótipo hospedado pode ser testado em \url{https://marilia.pythonanywhere.com/}.
+
+
+\section{Resultados}\label{sec:resultados}
+
+Até o presente momento, o protótipo encontra-se funcional em sua
+totalidade em relação ao fluxo descrito na Seção~\ref{sec:desenvolvimento}: o menu guiado, o tratamento de texto livre (classificador de intenções com PLN e busca por palavras-chave), a alternância entre os modos com e sem PLN, o encerramento do atendimento com verificação de
+satisfação e o registro das interações no painel de controle já estão
+implementados e operantes.
+
+Para mensurar objetivamente o desempenho do módulo de interpretação de
+texto livre e comparar os dois modos de operação disponíveis no
+protótipo, elaborou-se um conjunto de teste inédito composto por 52
+mensagens. As frases foram redigidas pela própria autora com base nas
+dúvidas reais levantadas na entrevista com a Secretaria Acadêmica,
+tomando o cuidado de não repetir exemplos já presentes na base de
+treinamento (\texttt{training\_data.py}). O conjunto reúne perguntas
+diretas, expressões informais, erros de digitação, mensagens longas,
+fórmulas de cortesia e 10 perguntas fora do escopo do setor (como
+horários do refeitório ou senha da rede Wi-Fi). Para cada mensagem,
+definiu-se previamente o resultado esperado: a intenção correspondente
+que o chatbot deveria acionar; no caso das fórmulas de cortesia, o
+reconhecimento de qualquer saudação, agradecimento ou despedida; e, nas
+perguntas fora de escopo, a devolução do menu principal sem atribuir
+nenhuma intenção.
+
+
+Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no modo híbrido com PLN (no qual as palavras-chave atuam como contingência quando a similaridade fica abaixo do limiar configurado). No modo apenas por palavras-chave, o chatbot acertou 28 das 52 mensagens (53,8\%). Com a ativação do PLN no limiar padrão de 0,30, a taxa global de acerto elevou-se para 67,3\% (35/52), representando um ganho de 13,5 pontos percentuais. A Tabela~\ref{tab:comparacao_pln} apresenta o desempenho por intenção nos dois modos lado a lado.
+
+\begin{table}[H]
+  \centering
+  \caption{Comparação de acertos entre o modo por palavras-chave e o modo com PLN (limiar = 0,30)}
+  \label{tab:comparacao_pln}
+  \footnotesize
+  \begin{tabular}{p{0.32\textwidth}cccc}
+    \toprule
+    \textbf{Categoria / Intenção} & \textbf{Total} & \textbf{Só Palavras-Chave} & \textbf{Com PLN (0,30)} & \textbf{Diferença} \\ \midrule
+    1.1 -- Requerimento & 7 & 4 (57,1\%) & 4 (57,1\%) & 0,0 p.p. \\
+    Justificativa de ausência & 6 & 4 (66,7\%) & 4 (66,7\%) & 0,0 p.p. \\
+    1.2 -- Cursos ofertados & 5 & 4 (80,0\%) & 3 (60,0\%) & -20,0 p.p. \\
+    1.3 -- Inscrições em aberto & 5 & 1 (20,0\%) & 5 (100,0\%) & +80,0 p.p. \\
+    2 -- CERE (estágio, eventos, imprensa) & 5 & 1 (20,0\%) & 1 (20,0\%) & 0,0 p.p. \\
+    3 -- Assistência estudantil & 5 & 1 (20,0\%) & 2 (40,0\%) & +20,0 p.p. \\
+    4 -- Falar com atendente & 4 & 3 (75,0\%) & 3 (75,0\%) & 0,0 p.p. \\
+    Cortesia (saudações, agradecimento, despedida) & 5 & 0 (0,0\%) & 5 (100,0\%) & +100,0 p.p. \\
+    Fora de escopo (devolver menu) & 10 & 10 (100,0\%) & 8 (80,0\%) & -20,0 p.p. \\
+    \midrule
+    \textbf{TOTAL GERAL} & \textbf{52} & \textbf{28 (53,8\%)} & \textbf{35 (67,3\%)} & \textbf{+13,5 p.p.} \\ \bottomrule
+  \end{tabular}
+  \fonteautora
+\end{table}
+
+Além da taxa global de acerto, a Tabela~\ref{tab:precisao_revocacao}
+detalha o desempenho do modo com PLN (limiar = $0{,}30$) sob três
+métricas complementares: a \textbf{precisão} (proporção de acertos entre
+todas as vezes em que o bot acionou aquela intenção), a
+\textbf{revocação} (proporção de mensagens de uma intenção que o bot
+conseguiu identificar) e a \textbf{medida F1} (média harmônica entre
+precisão e revocação).
+
+\begin{table}[H]
+  \centering
+  \caption{Precisão, revocação e F1 por intenção no modo com PLN (limiar = 0,30)}
+  \label{tab:precisao_revocacao}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Intenção} & \textbf{Total} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1} \\ \midrule
+    1.1 Requerimento & 7 & 100,0\% & 57,1\% & 72,7\% \\
+    Justificativa de ausência & 6 & 100,0\% & 66,7\% & 80,0\% \\
+    1.2 Cursos ofertados & 5 & 42,9\% & 60,0\% & 50,0\% \\
+    1.3 Inscrições em aberto & 5 & 83,3\% & 100,0\% & 90,9\% \\
+    2 CERE & 5 & 50,0\% & 20,0\% & 28,6\% \\
+    3 Assistência estudantil & 5 & 100,0\% & 40,0\% & 57,1\% \\
+    4 Falar com atendente & 4 & 75,0\% & 75,0\% & 75,0\% \\
+    Cortesia & 5 & 50,0\% & 100,0\% & 66,7\% \\
+    Fora de escopo & 10 & 61,5\% & 80,0\% & 69,6\% \\
+    \midrule
+    \textbf{Média (macro)} & 52 & \textbf{73,6\%} & \textbf{66,5\%} & \textbf{65,6\%} \\ \bottomrule
+  \end{tabular}
+  \fonteautora
+\end{table}
+
+Os indicadores evidenciam um comportamento conservador e seguro do
+classificador: a média macro de \textbf{precisão atingiu 73,6\%},
+chegando a \textbf{100,0\%} nas intenções \textit{1.1 Requerimento},
+\textit{Justificativa de ausência} e \textit{3 Assistência estudantil}.
+Isso significa que, sempre que o sistema respondeu sobre esses temas, a
+informação estava correta, sem gerar falsos positivos. Por outro lado, a
+\textbf{revocação média ficou em 66,5\%} (com menor índice em
+\textit{2 CERE}, com 20,0\%), indicando que algumas variações de
+perguntas ainda não alcançaram o limiar de $0{,}30$ e caíram no fluxo
+de contingência. Já a baixa precisão em \textit{1.2 Cursos ofertados}
+(42,9\%) e \textit{Cortesia} (50,0\%) confirma o impacto dos falsos
+positivos gerados por termos institucionais genéricos (como ``câmpus'')
+e fórmulas educadas (como ``gostaria''), detalhados na análise de erros
+a seguir.
+
+Os resultados mostram que o PLN não superou o método por palavras-chave em todas as categorias, mas trouxe ganhos expressivos na flexibilidade semântica: enquanto as palavras-chave obtiveram 0,0\% nas expressões de cortesia e 20,0\% em \textit{Inscrições em aberto}, o PLN atingiu 100,0\% em ambos os grupos, reconhecendo variações como ``quando abre o próximo vestibular?'' e ``mano tem inscrição aberta pra algum curso agr?''. Em contrapartida, o modo por palavras-chave superou o PLN em \textit{Cursos ofertados} (80,0\% contra 60,0\%) e \textit{Fora de escopo} (100,0\% contra 80,0\%), pois termos genéricos presentes nos exemplos de treino provocaram falsos positivos em perguntas externas.
+
+A fixação do limiar de similaridade em 0,30 foi validada por meio de testes comparativos com os valores 0,20 e 0,40, buscando equilibrar sensibilidade e prevenção de respostas incorretas. Com o limiar em 0,20, o acerto global recuou para 63,5\% (33/52), pois o modelo tornou-se permissivo demais e respondeu indevidamente a 7 das 10 perguntas fora de escopo (reduzindo a rejeição correta de 80,0\% para 30,0\%). Já ao elevar o limiar para 0,40, o acerto global caiu para 59,6\% (31/52), uma vez que formulações válidas com sinônimos deixaram de atingir a pontuação mínima exigida. Como essa comparação de limiares foi feita sobre o mesmo conjunto de 52 mensagens usado para medir o desempenho, os valores reportados podem estar otimistas; uma avaliação mais rigorosa exigiria separar um conjunto de ajuste e outro de teste.
+
+\subsection{Análise de Erros}
+
+Para orientar o aprimoramento do classificador, analisaram-se quatro falhas representativas observadas durante os testes com PLN:
+
+\begin{itemize}
+  \item \textbf{Contaminação lexical por fórmulas de cortesia:} na mensagem ``gostaria de saber como solicitar segunda chamada de uma avaliacao'' (esperado: \texttt{1.1}), o classificador atribuiu a intenção \texttt{saudacao\_oi} com similaridade de 0,4513. Isso ocorreu porque o treino de \texttt{saudacao\_oi} inclui a frase ``oi, gostaria de uma informação'', fazendo com que o termo ``gostaria'' puxasse o vetor da consulta para as saudações. Como correção, recomenda-se restringir os exemplos de saudação apenas a cumprimentos curtos e adicionar variações de ``segunda chamada de avaliação'' na intenção \texttt{1.1}.
+
+  \item \textbf{Saudação inicial ofuscando o conteúdo principal:} na mensagem ``Bom dia! Semana passada tive que viajar por causa do falecimento de um familiar... Posso justificar essas faltas?'' (esperado: \texttt{justificativa\_ausencia}), o bigrama ``bom dia'' apresentou peso TF-IDF elevado e classificou toda a entrada como \texttt{saudacao\_bom\_dia} (0,4422), enquanto o modo por palavras-chave acertou pelo termo ``falta''. A correção consiste em remover saudações no início de mensagens extensas antes da vetorização.
+
+  \item \textbf{Sensibilidade a erros ortográficos:} na entrada ``preciso justficar uma auzencia'' (esperado: \texttt{justificativa\_ausencia}), os erros de digitação geraram tokens ausentes no vocabulário indexado pelo TF-IDF, resultando em similaridade máxima de 0,2558 (abaixo de 0,30) e falha também na busca por palavras-chave. A inclusão de \textit{n}-gramas de caracteres (3 a 5 letras) no \texttt{classifier.py} permitiria capturar semelhanças parciais mesmo diante de trocas ou omissões de letras.
+
+  \item \textbf{Falso positivo fora de escopo por termo institucional compartilhado:} a pergunta ``qual a senha do wifi do campus?'' (esperado: fora de escopo) foi classificada como \texttt{1.2} (similaridade 0,4648), pois a palavra ``câmpus'' aparece com frequência nos exemplos de cursos ofertados. Definir uma lista de \textit{stopwords} institucionais (como ``câmpus'', ``ifsc'' e ``garopaba'') evitaria que termos genéricos acionem serviços específicos.
+\end{itemize}
+
+\subsection{Registro no Painel e Validação com o Servidor da Secretaria}
+
+O painel de controle já é capaz de registrar cada atendimento realizado
+pelo chatbot, incluindo o protocolo, a mensagem recebida, a intenção reconhecida pelo módulo de PLN e se o usuário informou que a dúvida foi sanada ou não -- um retrato exatamente do tipo de dado que, segundo
+relatado na entrevista (Seção~\ref{sec:entrevista}), inexiste no atendimento atual via
+WhatsApp. Além disso, ao categorizar intenções diretamente ligadas à permanência e ao êxito estudantil --- como justificativas de ausência, trancamento ou cancelamento de matrícula e acesso à Assistência Estudantil ---, o painel fornece subsídios para que a gestão identifique gargalos administrativos e demandas críticas de vulnerabilidade ou risco de evasão antes mesmo que o estudante interrompa seu vínculo. No protótipo hospedado, o banco de dados registrou 130 demandas
+(incluindo testes realizados pela autora e por sete voluntários durante a validação, sendo um deles o servidor da secretaria do IFSC e os outros seis pessoas externas ao IFSC, da comunidade em geral), das quais 126 permaneciam pendentes de triagem e 4 haviam sido marcadas
+como resolvidas pelo atendente. Nas respostas à pergunta de satisfação,
+o modo com PLN recebeu 11 respostas \textit{sim} e 4 \textit{não}
+(73,3\% de resolução nas 15 interações avaliadas), e o modo por
+palavras-chave recebeu 3 respostas \textit{sim} e nenhuma \textit{não}
+(100,0\% nas 3 avaliações), totalizando 77,8\% de resolução geral nas 18
+avaliações registradas. O volume de avaliações ainda é pequeno para
+comparar estatisticamente os dois modos em produção, mas comprova que o
+fluxo de registro, a classificação de status e a contabilização das
+avaliações funcionam de ponta a ponta.
+
+Em outubro de 2026, o protótipo foi apresentado ao servidor responsável
+pela Secretaria Acadêmica, futuro usuário da ferramenta, com o objetivo
+de verificar se a solução atendia às necessidades reais do setor. Durante
+a apresentação, o servidor sugeriu um ajuste de usabilidade, já
+incorporado ao sistema: na mensagem em que o chatbot informa que, caso
+nenhuma das opções do menu resolva a dúvida, o usuário pode escrever a
+pergunta diretamente, foi acrescentado um exemplo prático de como fazê-lo (Figura~\ref{fig:telas}(b))
+-- em vez de digitar ``Como faço minha matrícula?'', o usuário pode
+escrever apenas ``matrícula''. Segundo o servidor, a medida é importante
+porque parte do público tem dificuldade em interagir com chatbots, seja
+por falta de familiaridade com a ferramenta, seja por desconhecimento de
+como formular a pergunta. Em seguida, o servidor avaliou o resultado de
+forma positiva, destacando que o chatbot tem potencial para contribuir de
+forma significativa com o seu trabalho, desafogando a rotina de
+atendimento hoje concentrada no WhatsApp.
+
+Embora se trate de uma validação qualitativa, realizada por um grupo pequeno da comunidade e pelo servidor e sem aplicação de instrumento formal de avaliação, esse retorno
+é relevante por partir do próprio profissional que vivencia a demanda
+descrita na Seção~\ref{sec:entrevista}, indicando que o protótipo está alinhado às
+necessidades levantadas e que a abordagem adotada é aceita pelo público
+a que se destina. 
+\subsection{Limitações}
+
+Apesar de demonstrar a viabilidade técnica da proposta, o protótipo
+apresenta limitações que devem ser consideradas na interpretação dos
+resultados e tratadas antes de uma implantação definitiva:
+
+\begin{itemize}
+  \item \textbf{Validação restrita a um pequeno grupo de pessoas:} a avaliação
+  qualitativa refletiu a percepção do responsável pela Secretaria Acadêmica
+  e de um grupo reduzido de usuários, sem a aplicação de questionários
+  padronizados de usabilidade junto ao corpo discente.
+
+  \item \textbf{Base de treinamento enxuta:} o classificador utiliza 141
+  frases distribuídas em 13 intenções, volume suficiente para validar a
+  arquitetura, mas limitado para cobrir toda a diversidade de sinônimos e
+  regionalismos das dúvidas reais dos estudantes.
+
+  \item \textbf{Estado da conversa mantido apenas em memória:} o controle
+  do ponto do menu em que o usuário se encontra fica armazenado na memória
+  do servidor Flask; caso a aplicação seja reiniciada, as sessões ativas
+  perdem o contexto da navegação. Além disso, as mensagens anteriores não são recarregadas na tela quando a página é reaberta, embora permaneçam registradas no banco de dados.
+
+  \item \textbf{Ausência de identificação do usuário:} embora dispense o
+  cadastro prévio e reduza o atrito inicial, o anonimato impede que o
+  chatbot consulte a situação acadêmica individual do aluno ou dê continuidade a atendimentos anteriores. Uma evolução possível é permitir a consulta do status e do parecer de demandas anteriores, primeiro no mesmo navegador (a partir do identificador já gravado) e, depois, por meio do número de protocolo ou de um e-mail verificado por código, o que exigiria os cuidados com a LGPD descritos na Seção~\ref{sec:dados}.
+
+  \item \textbf{Amostra reduzida de testes:} a avaliação quantitativa foi
+  conduzida em ambiente controlado com 52 mensagens inéditas elaboradas
+  para o estudo, o que não substitui a análise estatística sobre o volume
+  real de atendimentos em período de matrícula.
+\end{itemize}
+
+
+\section{Considerações Finais}
+
+Este trabalho apresentou o desenvolvimento de um chatbot voltado ao
+atendimento da Secretaria Acadêmica do IFSC -- Câmpus Garopaba,
+utilizando o framework Flask, um módulo de interpretação de texto
+livre baseado em TF-IDF e similaridade de cosseno e um painel de
+controle para registro das interações. A proposta buscou enfrentar tanto
+a sobrecarga no atendimento via WhatsApp quanto a ausência de métricas
+sobre volume e resolutividade das demandas do setor. Do ponto de vista institucional, a centralização e a agilidade no esclarecimento de dúvidas sobre processos acadêmicos e assistência estudantil alinham-se às políticas de permanência e êxito do IFSC, reduzindo barreiras de comunicação que podem desmotivar ou atrasar o percurso formativo do estudante. Contudo, a efetividade do sistema na redução da fila real do WhatsApp e na satisfação contínua dos estudantes ainda depende de avaliação em ambiente de produção.
+
+Em relação aos objetivos específicos estabelecidos na
+Seção~\ref{sec:objetivos}, os resultados obtidos permitem verificar o
+atendimento de cada etapa:
+\begin{itemize}
+  \item O primeiro objetivo, de identificar as principais dúvidas e
+  demandas frequentes do setor, foi atendido por meio da entrevista com o
+  servidor da Secretaria Acadêmica e do mapeamento dos fluxos no site
+  institucional, apresentados na Seção~\ref{sec:entrevista} e na
+  Seção~\ref{sec:metodologia};
+  \item O segundo objetivo, de organizar uma base de informações
+  institucionais para respostas automatizadas, foi concretizado na
+  estruturação dos textos de resposta, das 43 palavras-chave e das 141
+  frases de exemplo distribuídas em 13 intenções, descritas na
+  Seção~\ref{sec:metodologia} e na Seção~\ref{sec:textolivre};
+  \item O terceiro objetivo, de desenvolver a aplicação web em Flask para
+  interação com os usuários, foi alcançado com a implementação da
+  interface de conversação, do fluxo guiado por menus e do painel de
+  controle em SQLite, detalhados na Seção~\ref{sec:desenvolvimento} e
+  validados quanto ao fluxo de registro na Seção~\ref{sec:resultados};
+    \item O quarto objetivo, de implementar recursos de Processamento de
+  Linguagem Natural para interpretar perguntas em texto livre, foi
+  atendido pelo classificador em Python puro descrito na
+  Seção~\ref{sec:textolivre}, que elevou a taxa de acerto de 53,8\% para
+  67,3\% (com precisão macro de 73,6\% e medida F1 de 65,6\%) no teste
+  com 52 mensagens inéditas (Seção~\ref{sec:resultados}), embora ainda
+  apresente limitações diante de erros ortográficos, saudações iniciais em
+  frases longas e termos institucionais genéricos.
+  \end{itemize}
+
+
+Os testes realizados demonstram a viabilidade técnica do protótipo em
+ambiente controlado e indicam boa aceitação inicial na validação
+qualitativa com o servidor responsável pelo setor. 
+
+Como trabalhos futuros, pretende-se corrigir as falhas identificadas na
+análise de erros -- removendo fórmulas de cortesia das intenções de
+saudação, filtrando cumprimentos no início de mensagens extensas,
+adicionando \textit{stopwords} institucionais e incorporando \textit{n}-gramas de
+caracteres para tolerância a erros de digitação --, além de ampliar as
+respostas específicas por serviço e conduzir um período de uso real com
+estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida, além de permitir ao usuário consultar o status e o parecer de demandas anteriores.
+
+% ==============================================================================
+% REFERÊNCIAS (ABNT NBR 6023 --- alimentadas por references.bib)
+% ==============================================================================
+\bibliography{references}
+
+\end{document}

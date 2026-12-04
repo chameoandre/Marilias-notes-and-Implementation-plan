@@ -1,6 +1,8 @@
 # Checklist de Entrega Final — TCC Marília Stefenon Rodrigues
 
 - **Curso:** Tecnologia em Sistemas para Internet — IFSC Câmpus Garopaba
+- **Versão oficial para Biblioteca (ABNT NBR 6022:2018):** `artigo_final_ifsc_abnt.tex` → `artigo_final_ifsc_abnt.pdf` (1 coluna, Arial/Helvetica 12 pt, margens 3/3/2/2 cm, paginação superior direita, Quadros fechados, Tabelas IBGE abertas, `Fonte:` 10 pt, `references.bib` ABNT)
+- **Versão SBC preservada (2 colunas):** `artigo_final.tex` → `artigo_final.pdf` (mantida intacta para eventual submissão externa; caso haja ajuste textual, replicar nos dois arquivos)
 - **Prazo da Biblioteca:** segunda-feira **07/12/2026** (impreterivelmente)
 - **Horário da Biblioteca (07 a 11/12):** seg a qua e sex, 8h às 20h; qui, 7h30 às 19h30
 - **E-mail da Coordenação:** `cst.si.gpb@ifsc.edu.br`
