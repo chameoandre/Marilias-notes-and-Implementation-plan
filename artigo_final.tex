@@ -30,12 +30,12 @@
 \maketitle
 
 \begin{abstract}
-Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52) --- with 73.6\% macro precision and 65.6\% F1-score --- outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring high computational power.
+Chatbots have been increasingly adopted in educational institutions to streamline information access and automate repetitive user support. At the Federal Institute of Santa Catarina (IFSC) -- Garopaba Campus, the Academic Secretary handles frequent demands regarding enrollments, absence justifications, course offerings, financial aid, and diplomas mostly through WhatsApp, leading to staff overload and a complete lack of records on service volume or resolution rates. To address this problem, this paper presents the development of a web chatbot built with the Flask framework, combining guided menus, a free-text Natural Language Processing (NLP) classifier based on TF-IDF and cosine similarity (with keyword matching as a fallback), and a control panel backed by SQLite to log every interaction. In a controlled evaluation using 52 unseen test messages, the NLP-enabled mode achieved 67.3\% overall accuracy (35/52), with 73.6\% macro precision and 65.6\% F1-score, outperforming the keyword-only mode at 53.8\% (28/52) by 13.5 percentage points, while the control panel logged end-to-end demand statuses and user satisfaction. These results indicate that a lightweight NLP architecture, without machine-learning libraries or large language models, is viable for supporting academic secretariats and generating service metrics without requiring high computational power.
 \end{abstract}
 
 
 \begin{resumo}
-Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52) --- com precisão macro de 73,6\% e medida F1 de 65,6\% ---, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir alto poder computacional.
+Os chatbots têm sido cada vez mais adotados em instituições de ensino para agilizar o acesso à informação e automatizar atendimentos repetitivos. No Instituto Federal de Santa Catarina (IFSC) -- Câmpus Garopaba, a Secretaria Acadêmica atende demandas recorrentes sobre matrículas, justificativas de ausência, cursos ofertados, auxílio estudantil e diplomas majoritariamente via WhatsApp, o que gera sobrecarga na equipe e completa ausência de registros sobre o volume ou a conclusão dos atendimentos. Para enfrentar esse problema, este trabalho apresenta o desenvolvimento de um chatbot web construído com o framework Flask, combinando menus guiados, interpretação de texto livre por Processamento de Linguagem Natural (PLN) baseada em TF-IDF e similaridade de cosseno (com busca por palavras-chave como contingência) e um painel de controle em SQLite para registrar cada interação. Em uma avaliação controlada com 52 mensagens inéditas, o modo com PLN atingiu 67,3\% de acerto geral (35/52), com precisão macro de 73,6\% e medida F1 de 65,6\%, superando em 13,5 pontos percentuais o modo restrito a palavras-chave, que obteve 53,8\% (28/52), enquanto o painel comprovou o registro ponta a ponta dos status e da satisfação dos usuários. Os resultados indicam que uma arquitetura leve, sem bibliotecas de aprendizado de máquina nem modelos de linguagem de grande porte, é viável para apoiar secretarias acadêmicas e gerar métricas de atendimento sem exigir alto poder computacional.
 \end{resumo}
 
 
@@ -77,12 +77,12 @@ mensagens até a resolução completa da dúvida do aluno.
 
 Diante desse cenário, torna-se relevante o desenvolvimento de soluções
 tecnológicas capazes de auxiliar e otimizar o atendimento acadêmico,
-tanto do ponto de vista do usuário -- que passaria a ter respostas mais
-rápidas e disponíveis a qualquer horário -- quanto do ponto de vista da
+tanto do ponto de vista do usuário (que passaria a ter respostas mais
+rápidas e disponíveis a qualquer horário) quanto do ponto de vista da
 gestão do setor, que passaria a contar com dados objetivos sobre a
 demanda recebida. Ao reduzir entraves burocráticos e agilizar o acesso a
-serviços críticos -- como justificativa de faltas, assistência estudantil,
-rematrícula e requerimentos --, a ferramenta atua também como instrumento
+serviços críticos, como justificativa de faltas, assistência estudantil,
+rematrícula e requerimentos, a ferramenta atua também como instrumento
 de apoio às políticas de permanência e êxito do IFSC, ajudando a prevenir
 a evasão estudantil motivada por desinformação, demora no suporte ou
 perda de prazos acadêmicos. Assim, este trabalho tem como objetivo
@@ -120,7 +120,7 @@ comunidade em geral.
 
 \section{Conceitos}\label{sec:conceitos}
 
-Apresentaremos conceitos que iremos abordar ao longo deste trabalho.
+Esta seção apresenta os principais conceitos que fundamentam o desenvolvimento deste trabalho.
 
 \subsection{Chatbot}
 
@@ -134,8 +134,8 @@ rápida e eficiente, podendo, quando necessário, encaminhar a demanda para
 um atendente humano.
 
 De forma geral, um chatbot pode ser definido como um robô (bot) capaz de
-interpretar a linguagem natural -- diferentemente da linguagem de
-programação -- e responder de maneira adequada ao contexto da interação.
+interpretar a linguagem natural (diferentemente da linguagem de
+programação) e responder de maneira adequada ao contexto da interação.
 Essa característica o distingue de outras abordagens, como o Text
 Analytics, cujo foco está na extração de informações e padrões a partir
 de dados textuais, e não na interação direta com o usuário.
@@ -200,9 +200,9 @@ intenção de uma mensagem, existem três abordagens principais:
 
   \item \textbf{Modelos de linguagem de grande porte (LLMs):} redes
   neurais avançadas treinadas com bilhões de textos, capazes de
-  interpretar contextos complexos e gerar respostas livres — como
+  interpretar contextos complexos e gerar respostas livres (como
   responder a uma dúvida longa misturando prazos de matrícula e regras de
-  estágio —, porém exigem maior poder computacional e controle para
+  estágio), porém exigem maior poder computacional e controle para
   evitar imprecisões.
 \end{itemize}
 
@@ -214,9 +214,9 @@ contínuo ou servidores caros.
 
 Na prática, como o computador não lê palavras como uma pessoa, ele
 transforma cada frase em uma sequência ordenada de números chamada de
-\textbf{vetor} — uma ficha numérica em que cada posição guarda a nota de
+\textbf{vetor}, isto é, uma ficha numérica em que cada posição guarda a nota de
 importância de uma palavra. Na técnica \textbf{TF-IDF} (\textit{Term
-Frequency--Inverse Document Frequency}), palavras muito comuns recebem
+Frequency-Inverse Document Frequency}), palavras muito comuns recebem
 notas baixas e palavras que definem o assunto recebem notas altas. O
 peso de uma palavra $t$ em uma frase $d$, dentro de uma base com $N$
 exemplos, é dado por:
@@ -276,7 +276,7 @@ capacidade de escalar para aplicações mais complexas \cite{flask2026}. Por
 ser baseado em Python, o Flask possui compatibilidade nativa com
 bibliotecas de inteligência artificial e Processamento de Linguagem
 Natural, tornando-se uma alternativa adequada para projetos que envolvem
-chatbots e sistemas inteligentes -- característica central na escolha
+chatbots e sistemas inteligentes, característica central na escolha
 desse framework para o presente trabalho.
 
 \section{Trabalhos Relacionados}\label{sec:trabalhos}
@@ -360,25 +360,25 @@ requisitos funcionais do protótipo e vinculadas às respectivas soluções
 no sistema:
 
 \begin{itemize}
-  \item \textbf{R1 -- ``Quais cursos têm no IFSC?''} Atendido pela
+  \item \textbf{R1: ``Quais cursos têm no IFSC?''} Atendido pela
   opção \textit{Cursos ofertados} no submenu da Secretaria (opção 1.2) e
   pela intenção correspondente no módulo de texto livre, que direciona o
   usuário à página oficial de cursos do câmpus e ao perfil institucional;
-  \item \textbf{R2 -- ``Como faço para trancar ou cancelar minha
+  \item \textbf{R2: ``Como faço para trancar ou cancelar minha
   matrícula?''} Atendido pela opção \textit{Requerimento} (opção 1.1) e
   pela intenção de requerimentos em texto livre, que orienta o estudante
   a protocolar a solicitação no sistema de Requerimento Online;
-  \item \textbf{R3 -- ``Como faço para transferência de curso?''}
+  \item \textbf{R3: ``Como faço para transferência de curso?''}
   Incorporado ao fluxo de solicitações acadêmicas formais da opção
   \textit{Requerimento} (opção 1.1) e ao encaminhamento para atendimento
   humano (opção 4), permitindo orientar sobre o protocolo eletrônico ou
   transferir casos específicos de movimentação acadêmica;
-  \item \textbf{R4 -- ``Minha filha(o) precisa sair mais cedo, você pode
+  \item \textbf{R4: ``Minha filha(o) precisa sair mais cedo, você pode
   liberar?''} Atendido pela opção \textit{Coordenação/Assistência
   Estudantil} no menu principal (opção 3) e pela intenção específica no
   classificador de texto livre, que informa os telefones e o e-mail da
   Coordenadoria Pedagógica responsável pela liberação;
-  \item \textbf{R5 -- ``Como faço para saber se fui aprovado?''}
+  \item \textbf{R5: ``Como faço para saber se fui aprovado?''}
   Atendido pela opção \textit{Cursos com inscrições em aberto} (opção
   1.3) e pela intenção de processos seletivos no texto livre, que
   fornece o acesso direto ao Sistema de Ingresso do IFSC para consulta
@@ -457,9 +457,9 @@ Este trabalho caracteriza-se como uma pesquisa de natureza aplicada, voltada à 
 \end{itemize}
   
 Complementarmente à revisão bibliográfica, realizou-se uma observação
-exploratória informal de dois chatbots institucionais em operação -- o
+exploratória informal de dois chatbots institucionais em operação, o
 da Pontifícia Universidade Católica (PUC) e o da clínica Ortoimagem de
-Tubarão -- nos dias 9 e 10 de setembro de 2026. A inspeção foi conduzida
+Tubarão, nos dias 9 e 10 de setembro de 2026. A inspeção foi conduzida
 a partir de quatro critérios práticos: (i) quantidade e clareza das
 opções do menu inicial; (ii) suporte ou limitação diante de texto livre;
 (iii) validação de dados informados pelo usuário (como CPF); e
@@ -486,8 +486,9 @@ ausência escolar}: o aluno deve providenciar um documento comprobatório,
 acessar o site do IFSC Câmpus Garopaba, localizar a página de Registro
 Acadêmico e Secretaria e, a partir dali, optar por enviar o requerimento
 por meio do sistema de Requerimento Online ou por e-mail, anexando o
-documento em ambos os casos, para então aguardar a análise da secretaria
-e a notificação do resultado.
+documento em ambos os casos, para então aguardar a análise da secretaria,
+o registro no sistema acadêmico (SIGAA e o sistema acadêmico complementar
+VIVA, adotado no câmpus) e a notificação do resultado.
 
 \end{multicols}
 \begin{figure}[H]
@@ -503,7 +504,7 @@ O segundo diagrama (Figura~\ref{fig:inscricao}) detalha o processo de \textbf{in
 pelo Sistema de Ingresso do IFSC: leitura do edital, acesso ao sistema,
 seleção do câmpus e do curso, cadastro ou atualização de dados pessoais,
 preenchimento de questionário socioeconômico e de cotas, confirmação da
-inscrição e conferência do comprovante -- um processo com mais de quinze
+inscrição e conferência do comprovante, em um processo com mais de quinze
 etapas até a confirmação efetiva da inscrição.
 
 \end{multicols}
@@ -527,7 +528,7 @@ convocação para matrícula, o envio e a análise da documentação exigida, e 
 Esse mapeamento evidencia que, mesmo quando a informação já está
 disponível nos sistemas oficiais do IFSC, o caminho até ela é longo e
 pouco intuitivo para quem não está familiarizado com a estrutura do
-site institucional -- reforçando a relevância de um chatbot capaz de
+site institucional, o que reforça a relevância de um chatbot capaz de
 sintetizar essas etapas em respostas diretas e objetivas.
 
 \end{multicols}
@@ -599,16 +600,16 @@ sem frameworks nem bibliotecas externas, usando a função
 \texttt{fetch} do navegador para trocar mensagens em formato JSON com o
 servidor. Essa escolha mantém o sistema leve, simples de instalar e executável
 em computadores com restrições de segurança, que costumam bloquear bibliotecas
-com arquivos compilados -- razão pela qual o classificador de intenções foi
+com arquivos compilados, razão pela qual o classificador de intenções foi
 implementado em Python puro, em vez de utilizar bibliotecas de aprendizado
 de máquina como o \textit{scikit-learn}.
 
 Nesta etapa do projeto, adotou-se um classificador leve baseado em
 TF-IDF e similaridade de cosseno, solução que poderá ser complementada
 em evoluções futuras por arquiteturas de \textit{Retrieval-Augmented
-Generation} (RAG) -- técnica que permite a um modelo de inteligência
+Generation} (RAG), técnica que permite a um modelo de inteligência
 artificial consultar documentos e manuais da própria instituição antes
-de formular uma resposta, ampliando o alcance do atendimento.  A adoção desse classificador nesta fase inicial
+de formular uma resposta, ampliando o alcance do atendimento. A adoção desse classificador nesta fase inicial
 fundamenta-se em quatro critérios práticos do projeto: (i)
 \textbf{precisão institucional}, garantindo que respostas sobre editais e
 normas do IFSC sejam fixas e previamente revisadas pela Secretaria; (ii)
@@ -643,6 +644,8 @@ responsabilidade de cada arquivo do projeto.
     login \\ \hline
     \texttt{templates/} & Páginas HTML: conversa, login, painel e detalhe da
     demanda \\ \hline
+    \texttt{criar\_admin.py} & Utilitário de linha de comando para cadastro seguro de administradores \\ \hline
+    \texttt{avaliar\_classificador.py} & Script de avaliação automatizada do classificador sobre as 52 mensagens de teste \\ \hline
   \end{tabular}
   \caption{Principais arquivos do protótipo e suas responsabilidades}
   \label{tab:modulos}
@@ -653,7 +656,7 @@ responsabilidade de cada arquivo do projeto.
 
 A interface de conversa é uma única página web, com uma janela de mensagens, um
 campo de texto e um seletor que permite ligar ou desligar o modo com PLN
-durante a conversa -- recurso criado para comparar os dois comportamentos nos
+durante a conversa, recurso criado para comparar os dois comportamentos nos
 testes. Na primeira visita, o navegador gera um identificador aleatório e o guarda no armazenamento local (\textit{localStorage}), de modo que a mesma pessoa mantém o identificador ao recarregar a página ou reabrir o navegador, exceto se limpar os dados do navegador, usar uma janela anônima ou trocar de dispositivo. O sistema não solicita \textit{login}, nome ou
 matrícula ao aluno, de modo que nenhum dado pessoal é coletado além do que o
 próprio usuário escreve nas mensagens.
@@ -669,7 +672,7 @@ resultado é enviado à rota \texttt{/feedback}. O servidor valida as
 requisições, rejeitando mensagens vazias ou sem identificador de usuário. O
 botão ``Falar com atendente'', exibido quando o usuário informa que a dúvida não
 foi sanada, envia ao servidor um comando interno, reconhecido em qualquer ponto
-da conversa -- diferentemente da opção 4 do menu, que só é reconhecida no menu
+da conversa, diferentemente da opção 4 do menu, que só é reconhecida no menu
 principal.
 
 \end{multicols}
@@ -699,7 +702,7 @@ principal.
 O núcleo do chatbot mantém, em memória, o ponto do menu em que cada usuário se
 encontra (menu principal ou submenu da Secretaria), o que permite interpretar
 corretamente os números digitados em cada contexto. Como esse estado fica
-apenas em memória, ele é reiniciado quando o servidor é reiniciado -- uma
+apenas em memória, ele é reiniciado quando o servidor é reiniciado, o que representa uma
 limitação aceitável para o protótipo, mas que precisaria ser tratada em um sistema em produção. Além disso, ao abrir a página o chatbot sempre exibe a mensagem de boas-vindas, sem recarregar as mensagens da conversa anterior, embora todas as interações permaneçam gravadas no banco de dados, associadas ao identificador do usuário.
 
 \subsection{Persistência de Dados e Controle de Acesso}\label{sec:dados}
@@ -710,10 +713,14 @@ padrão do Python, sem uso de mapeamento objeto-relacional. O SQLite dispensa a
 instalação de um servidor de banco de dados, o que simplifica a implantação do
 protótipo; e, como o acesso aos dados foi isolado em um único módulo, uma
 eventual migração para um sistema gerenciador mais robusto, como PostgreSQL ou
-MySQL, exigiria poucas mudanças no restante da aplicação. O banco possui duas
-tabelas: \texttt{demandas}, em que cada mensagem trocada com o chatbot gera um
-registro (Tabela~\ref{tab:demandas}), e \texttt{usuarios}, que guarda as
-credenciais dos atendentes autorizados a acessar o painel. Os valores
+MySQL, exigiria poucas mudanças no restante da aplicação. Na arquitetura ilustrada na Figura~\ref{fig:arquitetura}, a camada de
+persistência contempla o armazenamento de demandas, usuários, \textit{feedback}
+e \textit{logs}. No banco \texttt{painel.db}, os registros das interações e do
+\textit{feedback} de satisfação (\texttt{resolvido\_pelo\_usuario}) são
+consolidados na tabela \texttt{demandas} (Tabela~\ref{tab:demandas}),
+acompanhada pela tabela \texttt{usuarios}, que guarda as credenciais dos
+atendentes autorizados a acessar o painel, enquanto os eventos de auditoria
+(\textit{logs}) são mantidos no registro operacional da aplicação. Os valores
 informados pelos usuários são sempre repassados ao banco como parâmetros das
 consultas, e não concatenados ao texto SQL, o que protege o sistema contra
 injeção de SQL. Quando novos campos foram incorporados ao longo do
@@ -764,8 +771,8 @@ configurado por meio do script \texttt{criar\_admin.py} e o modo de
 depuração (\texttt{FLASK\_DEBUG}) permanece desativado.
 
 Quanto à privacidade dos usuários, em alinhamento ao princípio da
-minimização da Lei Geral de Proteção de Dados Pessoais -- LGPD
-(Lei n\textsuperscript{o}~13.709/2018) \cite{brasil2018}, o sistema não
+minimização da Lei Geral de Proteção de Dados Pessoais (LGPD,
+Lei n\textsuperscript{o}~13.709/2018) \cite{brasil2018}, o sistema não
 solicita login, nome completo, CPF, matrícula nem e-mail, registrando
 apenas o identificador aleatório do navegador e o texto das mensagens. Como
 o campo aberto permite que o usuário envie dados pessoais por iniciativa
@@ -782,7 +789,7 @@ seguida do menu principal, com quatro opções: (1) Secretaria/Registro
 Acadêmico, (2) CERE, (3) Assistência Estudantil e (4) Falar com
 atendente. A opção de Secretaria/Registro Acadêmico direciona a um
 submenu específico, com respostas sobre requerimento eletrônico, cursos
-ofertados e inscrições em aberto -- assuntos identificados como os mais
+ofertados e inscrições em aberto, assuntos identificados como os mais
 recorrentes na entrevista com a Secretaria (Seção~\ref{sec:entrevista}). As demais opções do
 menu principal retornam informações de contato (telefone e e-mail) dos
 respectivos setores ou encaminham o usuário para um atendente humano,
@@ -855,8 +862,8 @@ etapas em sequência para descobrir o que o usuário deseja:
   superior a $0{,}30$ (nível mínimo de confiança), o chatbot assume aquela
   intenção e envia a resposta correspondente;
   \item \textbf{Usar palavras-chave como reserva:} caso a semelhança
-  fique abaixo de $0{,}30$ -- indicando que o classificador não teve
-  certeza suficiente --, o sistema recorre automaticamente à busca por
+  fique abaixo de $0{,}30$ (indicando que o classificador não teve
+  certeza suficiente), o sistema recorre automaticamente à busca por
   43 palavras-chave cadastradas (como ``matrícula'', ``diploma'' ou
   ``curso''). Se nenhuma palavra-chave for encontrada, o bot informa que
   não compreendeu e reapresenta o menu principal.
@@ -866,9 +873,9 @@ Já quando o botão da interface está configurado no modo \textbf{apenas
 com palavras-chave}, o sistema pula as etapas de vetorização e
 comparação (passos 2 a 4) e vai direto da normalização para a busca pelas
 43 palavras-chave. Na prática, o modo com PLN consegue entender frases
-variadas mesmo sem palavras exatas -- por exemplo, reconhece que
+variadas mesmo sem palavras exatas (por exemplo, reconhece que
 ``não pude ir à aula por doença'' trata de justificativa de ausência, além
-de responder a cumprimentos como ``bom dia'' e ``obrigada'' --,
+de responder a cumprimentos como ``bom dia'' e ``obrigada''),
 enquanto o modo simples exige que uma das palavras cadastradas apareça
 exatamente na frase.
 
@@ -881,14 +888,14 @@ completa de serviços da Secretaria (opção 1.1), perguntas sobre faltas
 acionam uma intenção exclusiva que já entrega o passo a passo resumido da
 justificativa de ausência. Por fim, para ajudar usuários pouco
 habituados a chatbots, o menu inicial orienta que é possível escrever
-apenas palavras-chave diretas -- como ``matrícula'' em vez de uma frase
+apenas palavras-chave diretas, como ``matrícula'', em vez de uma frase
 completa.
 
 \subsection{Encerramento do Atendimento}
 
-Após uma resposta informativa -- isto é, uma informação efetivamente
+Após uma resposta informativa (isto é, uma informação efetivamente
 fornecida, e não apenas a abertura de um menu, uma saudação ou um pedido
-de atendente --, o chatbot pergunta ao usuário se a dúvida ou o
+de atendente), o chatbot pergunta ao usuário se a dúvida ou o
 questionamento apresentado foi sanado, oferecendo duas opções de resposta:
 sim ou não. A pergunta é feita somente nesses casos para que a taxa de
 resolução não seja distorcida por interações em que ela não faria sentido,
@@ -897,7 +904,7 @@ sistema agradece o retorno e o atendimento é encerrado. Caso responda que
 não, o sistema registra a resposta, lamenta não ter ajudado e exibe o
 botão ``Falar com atendente'', que transfere o usuário para o atendimento
 humano e informa o horário de funcionamento (das 8h às 20h, de segunda a
-sexta-feira) -- de forma equivalente ao que hoje ocorre por WhatsApp,
+sexta-feira), de forma equivalente ao que hoje ocorre por WhatsApp,
 porém de maneira registrada. A Figura~\ref{fig:atendente} mostra a mensagem exibida ao usuário nessa transferência, e a pergunta de satisfação, com os botões \textit{Sim} e \textit{Não}, pode ser vista nas Figuras~\ref{fig:telas}(c) e~\ref{fig:telas}(d). Todas essas interações são registradas no painel de controle, descrito na Seção~\ref{sec:painel}.
 
 \begin{figure}[H]
@@ -993,7 +1000,7 @@ disponível em repositório público\footnote{\url{https://github.com/marilia79/
 
 \section{Resultados}\label{sec:resultados}
 
-Até o presente momento, o protótipo encontra-se funcional em sua
+O protótipo desenvolvido encontra-se funcional em sua
 totalidade em relação ao fluxo descrito na Seção~\ref{sec:desenvolvimento}: o menu guiado, o tratamento de texto livre (classificador de intenções com PLN e busca por palavras-chave), a alternância entre os modos com e sem PLN, o encerramento do atendimento com verificação de
 satisfação e o registro das interações no painel de controle já estão
 implementados e operantes.
@@ -1023,13 +1030,13 @@ Cada mensagem foi submetida ao sistema no modo restrito a palavras-chave e no mo
   \begin{tabular}{|p{0.34\textwidth}|c|c|c|c|}
     \hline
     \textbf{Categoria / Intenção} & \textbf{Total} & \textbf{Só Palavras-Chave} & \textbf{Com PLN (0,30)} & \textbf{Diferença} \\ \hline
-    1.1 -- Requerimento & 7 & 4 (57,1\%) & 4 (57,1\%) & 0,0 p.p. \\ \hline
+    1.1 Requerimento & 7 & 4 (57,1\%) & 4 (57,1\%) & 0,0 p.p. \\ \hline
     Justificativa de ausência & 6 & 4 (66,7\%) & 4 (66,7\%) & 0,0 p.p. \\ \hline
-    1.2 -- Cursos ofertados & 5 & 4 (80,0\%) & 3 (60,0\%) & -20,0 p.p. \\ \hline
-    1.3 -- Inscrições em aberto & 5 & 1 (20,0\%) & 5 (100,0\%) & +80,0 p.p. \\ \hline
-    2 -- CERE (estágio, eventos, imprensa) & 5 & 1 (20,0\%) & 1 (20,0\%) & 0,0 p.p. \\ \hline
-    3 -- Assistência estudantil & 5 & 1 (20,0\%) & 2 (40,0\%) & +20,0 p.p. \\ \hline
-    4 -- Falar com atendente & 4 & 3 (75,0\%) & 3 (75,0\%) & 0,0 p.p. \\ \hline
+    1.2 Cursos ofertados & 5 & 4 (80,0\%) & 3 (60,0\%) & -20,0 p.p. \\ \hline
+    1.3 Inscrições em aberto & 5 & 1 (20,0\%) & 5 (100,0\%) & +80,0 p.p. \\ \hline
+    2 CERE (estágio, eventos, imprensa) & 5 & 1 (20,0\%) & 1 (20,0\%) & 0,0 p.p. \\ \hline
+    3 Assistência estudantil & 5 & 1 (20,0\%) & 2 (40,0\%) & +20,0 p.p. \\ \hline
+    4 Falar com atendente & 4 & 3 (75,0\%) & 3 (75,0\%) & 0,0 p.p. \\ \hline
     Cortesia (saudações, agradecimento, despedida) & 5 & 0 (0,0\%) & 5 (100,0\%) & +100,0 p.p. \\ \hline
     Fora de escopo (devolver menu) & 10 & 10 (100,0\%) & 8 (80,0\%) & -20,0 p.p. \\ \hline
     \textbf{TOTAL GERAL} & \textbf{52} & \textbf{28 (53,8\%)} & \textbf{35 (67,3\%)} & \textbf{+13,5 p.p.} \\ \hline
@@ -1106,9 +1113,9 @@ Para orientar o aprimoramento do classificador, analisaram-se quatro falhas repr
 \subsection{Registro no Painel e Validação com o Servidor da Secretaria}
 
 O painel de controle já é capaz de registrar cada atendimento realizado
-pelo chatbot, incluindo o protocolo, a mensagem recebida, a intenção reconhecida pelo módulo de PLN e se o usuário informou que a dúvida foi sanada ou não -- um retrato exatamente do tipo de dado que, segundo
+pelo chatbot, incluindo o protocolo, a mensagem recebida, a intenção reconhecida pelo módulo de PLN e se o usuário informou que a dúvida foi sanada ou não, configurando exatamente o tipo de dado que, segundo
 relatado na entrevista (Seção~\ref{sec:entrevista}), inexiste no atendimento atual via
-WhatsApp. Além disso, ao categorizar intenções diretamente ligadas à permanência e ao êxito estudantil — como justificativas de ausência, trancamento ou cancelamento de matrícula e acesso à Assistência Estudantil —, o painel fornece subsídios para que a gestão identifique gargalos administrativos e demandas críticas de vulnerabilidade ou risco de evasão antes mesmo que o estudante interrompa seu vínculo. No protótipo hospedado, o banco de dados registrou 130 demandas
+WhatsApp. Além disso, ao categorizar intenções diretamente ligadas à permanência e ao êxito estudantil (como justificativas de ausência, trancamento ou cancelamento de matrícula e acesso à Assistência Estudantil), o painel fornece subsídios para que a gestão identifique gargalos administrativos e demandas críticas de vulnerabilidade ou risco de evasão antes mesmo que o estudante interrompa seu vínculo. No protótipo hospedado, o banco de dados registrou 130 demandas
 (incluindo testes realizados pela autora e por sete voluntários durante a validação, sendo um deles o servidor da secretaria do IFSC e os outros seis pessoas externas ao IFSC, da comunidade em geral), das quais 126 permaneciam pendentes de triagem e 4 haviam sido marcadas
 como resolvidas pelo atendente. Nas respostas à pergunta de satisfação,
 o modo com PLN recebeu 11 respostas \textit{sim} e 4 \textit{não}
@@ -1126,8 +1133,8 @@ de verificar se a solução atendia às necessidades reais do setor. Durante
 a apresentação, o servidor sugeriu um ajuste de usabilidade, já
 incorporado ao sistema: na mensagem em que o chatbot informa que, caso
 nenhuma das opções do menu resolva a dúvida, o usuário pode escrever a
-pergunta diretamente, foi acrescentado um exemplo prático de como fazê-lo (Figura~\ref{fig:telas}(b))
--- em vez de digitar ``Como faço minha matrícula?'', o usuário pode
+pergunta diretamente, foi acrescentado um exemplo prático de como fazê-lo (Figura~\ref{fig:telas}(b)):
+em vez de digitar ``Como faço minha matrícula?'', o usuário pode
 escrever apenas ``matrícula''. Segundo o servidor, a medida é importante
 porque parte do público tem dificuldade em interagir com chatbots, seja
 por falta de familiaridade com a ferramenta, seja por desconhecimento de
@@ -1136,7 +1143,7 @@ forma positiva, destacando que o chatbot tem potencial para contribuir de
 forma significativa com o seu trabalho, desafogando a rotina de
 atendimento hoje concentrada no WhatsApp.
 
-Embora se trate de uma validação qualitativa, realizada por um grupo pequeno da comunidade e pelo servidor e sem aplicação de instrumento formal de avaliação, esse retorno
+Embora se trate de uma validação qualitativa, realizada com os sete voluntários (o servidor da Secretaria Acadêmica e seis participantes da comunidade externa) e sem aplicação de instrumento formal de avaliação, esse retorno
 é relevante por partir do próprio profissional que vivencia a demanda
 descrita na Seção~\ref{sec:entrevista}, indicando que o protótipo está alinhado às
 necessidades levantadas e que a abordagem adotada é aceita pelo público
@@ -1148,9 +1155,9 @@ apresenta limitações que devem ser consideradas na interpretação dos
 resultados e tratadas antes de uma implantação definitiva:
 
 \begin{itemize}
-  \item \textbf{Validação restrita a um pequeno grupo de pessoas:} a avaliação
+  \item \textbf{Validação restrita a um grupo reduzido de participantes:} a avaliação
   qualitativa refletiu a percepção do responsável pela Secretaria Acadêmica
-  e de um grupo reduzido de usuários, sem a aplicação de questionários
+  e de seis voluntários externos, sem a aplicação de questionários
   padronizados de usabilidade junto ao corpo discente.
 
   \item \textbf{Base de treinamento enxuta:} o classificador utiliza 141
@@ -1219,12 +1226,12 @@ ambiente controlado e indicam boa aceitação inicial na validação
 qualitativa com o servidor responsável pelo setor. 
 
 Como trabalhos futuros, pretende-se corrigir as falhas identificadas na
-análise de erros -- removendo fórmulas de cortesia das intenções de
+análise de erros (removendo fórmulas de cortesia das intenções de
 saudação, filtrando cumprimentos no início de mensagens extensas,
 adicionando \textit{stopwords} institucionais e incorporando \textit{n}-gramas de
-caracteres para tolerância a erros de digitação --, além de ampliar as
+caracteres para tolerância a erros de digitação), além de ampliar as
 respostas específicas por serviço e conduzir um período de uso real com
-estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida, além de permitir ao usuário consultar o status e o parecer de demandas anteriores.
+estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida, além de permitir ao usuário consultar o status e o parecer de demandas anteriores e avaliar a integração com os sistemas acadêmicos utilizados no câmpus, como o SIGAA e o sistema complementar VIVA, para acompanhamento do andamento das solicitações.
 
 \bibliography{references}
 
