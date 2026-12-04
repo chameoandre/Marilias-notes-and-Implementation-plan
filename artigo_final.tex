@@ -6,10 +6,13 @@
 \usepackage{multicol}
 \setlength{\columnsep}{0.7cm}
 \graphicspath{{figures/}{./}}
-\usepackage{url}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do&\do=}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage{amsmath}
+\usepackage[alf,abnt-emphasize=bf,abnt-url-package=none]{abntex2cite}
 
 \sloppy
 
@@ -58,7 +61,7 @@ e disponibilidade contínua, funcionando inclusive fora do horário
 convencional de atendimento. Além disso, os avanços do Processamento de
 Linguagem Natural (PLN) têm permitido que esses sistemas compreendam
 melhor as intenções dos usuários, tornando a comunicação mais natural e
-eficiente (IBM, 2026).
+eficiente \cite{ibm2026}.
 
 No ambiente acadêmico, as secretarias exercem papel fundamental no
 suporte aos estudantes, sendo responsáveis pelo atendimento de demandas
@@ -142,10 +145,10 @@ década de 1960, com sistemas baseados em regras simples e respostas
 pré-programadas. O marco pioneiro dessa área foi o programa ELIZA,
 desenvolvido por Joseph Weizenbaum no Massachusetts Institute of
 Technology (MIT), que simulava uma conversa em linguagem natural por meio
-de correspondência de padrões textuais (WEIZENBAUM, 1966). Nas décadas
+de correspondência de padrões textuais \cite{weizenbaum1966}. Nas décadas
 seguintes, surgiram arquiteturas mais sofisticadas e assistentes virtuais
 comerciais impulsionados pelo avanço da inteligência artificial. Conforme
-destaca Filatro (2020, p. 66), o desenvolvimento dos chatbots acompanha
+destaca \citeonline[p.~66]{filatro2020}, o desenvolvimento dos chatbots acompanha
 essa evolução tecnológica, passando de sistemas baseados em regras fixas
 para modelos capazes de processar linguagem natural com maior fluidez e
 eficiência.
@@ -177,7 +180,7 @@ que os computadores compreendam e se comuniquem utilizando a linguagem
 humana. Para isso, são utilizadas técnicas como o aprendizado de máquina,
 que possibilitam que os sistemas aprendam a partir de dados e interações,
 identificando palavras, interpretando contextos e reconhecendo intenções
-nas mensagens enviadas pelos usuários (IBM, 2026).
+nas mensagens enviadas pelos usuários \cite{ibm2026}.
 
 Para classificar a
 intenção de uma mensagem, existem três abordagens principais:
@@ -269,7 +272,7 @@ O Flask é um framework utilizado na linguagem Python para o
 desenvolvimento de aplicações web. Ele é conhecido por ser simples e
 leve, permitindo que o programador crie sistemas de forma mais rápida e
 com maior liberdade na escolha das ferramentas utilizadas, além de ter a
-capacidade de escalar para aplicações mais complexas (FLASK, 2026). Por
+capacidade de escalar para aplicações mais complexas \cite{flask2026}. Por
 ser baseado em Python, o Flask possui compatibilidade nativa com
 bibliotecas de inteligência artificial e Processamento de Linguagem
 Natural, tornando-se uma alternativa adequada para projetos que envolvem
@@ -286,7 +289,7 @@ para automatizar respostas relacionadas a matrículas, documentos,
 horários, disciplinas e demais serviços acadêmicos.
 
 Um exemplo particularmente relevante, por tratar-se do mesmo instituto
-proponente deste trabalho, é o de Santos et al. (2024), que apresentam um
+proponente deste trabalho, é o de \citeonline{santos2024}, que apresentam um
 chatbot para atendimento da Secretaria Acadêmica do IFSC -- Câmpus
 Gaspar, construído com o framework Rasa \cite{bocklisch2017rasa} e a abordagem de Linguagem
 Simples. Os autores partiram da análise de conversas reais extraídas do
@@ -297,17 +300,17 @@ histórico escolar). O trabalho reforça a viabilidade de soluções baseadas
 em PLN para secretarias acadêmicas do próprio IFSC, ainda que utilizando
 um framework de maior complexidade que o proposto neste artigo.
 
-Santana et al. (2021) propõem um chatbot para auxiliar estudantes de uma
+\citeonline{santana2021} propõem um chatbot para auxiliar estudantes de uma
 universidade pública brasileira a localizar informações sobre processos
 administrativos e dúvidas gerais do curso, obtendo alta acurácia na
-classificação da intenção das perguntas recebidas. Já Balderas et al.
-(2023) apresentam um chatbot voltado à comunicação entre uma
+classificação da intenção das perguntas recebidas. Já \citeonline{balderas2023}
+apresentam um chatbot voltado à comunicação entre uma
 universidade espanhola e seus estudantes durante situações de
 emergência, como a pandemia de COVID-19, destacando o potencial dessas
 ferramentas para aliviar equipes de atendimento sobrecarregadas diante de
 demandas recorrentes.
 
-Mais recentemente, Antico et al. (2024) apresentam o Unimib Assistant,
+Mais recentemente, \citeonline{antico2024} apresentam o Unimib Assistant,
 um chatbot baseado em Retrieval-Augmented Generation (RAG), criado a
 partir do recurso de GPTs personalizados da OpenAI, para responder
 dúvidas de estudantes da Universidade de Milano-Bicocca com base em
@@ -321,7 +324,7 @@ utilizada, como o limite de 20 documentos e a necessidade de uma conta
 paga da OpenAI para uso além de determinado número de mensagens. Esses
 achados indicam que, embora modelos de linguagem de grande porte
 produzam respostas mais naturais, ainda apresentam risco de imprecisão,
-o que reforça a necessidade de revisão institucional das respostas, pois LLM/RAG e classificadores leves são abordagens complementares.
+o que reforça a necessidade de revisão institucional das respostas. Assim, LLM/RAG e classificadores leves podem ser vistos como abordagens complementares, e não excludentes.
 
 Os trabalhos analisados demonstram que o uso de chatbots no contexto
 acadêmico apresenta resultados positivos quanto à automação do
@@ -762,7 +765,7 @@ depuração (\texttt{FLASK\_DEBUG}) permanece desativado.
 
 Quanto à privacidade dos usuários, em alinhamento ao princípio da
 minimização da Lei Geral de Proteção de Dados Pessoais -- LGPD
-(Lei n\textsuperscript{o}~13.709/2018) (BRASIL, 2018), o sistema não
+(Lei n\textsuperscript{o}~13.709/2018) \cite{brasil2018}, o sistema não
 solicita login, nome completo, CPF, matrícula nem e-mail, registrando
 apenas o identificador aleatório do navegador e o texto das mensagens. Como
 o campo aberto permite que o usuário envie dados pessoais por iniciativa
@@ -1004,7 +1007,7 @@ tomando o cuidado de não repetir exemplos já presentes na base de
 treinamento (\texttt{training\_data.py}). O conjunto reúne perguntas
 diretas, expressões informais, erros de digitação, mensagens longas,
 fórmulas de cortesia e 10 perguntas fora do escopo do setor (como
-horários do refeitório ou senha da rede wi fi). Para cada mensagem,
+horários do refeitório ou senha da rede Wi-Fi). Para cada mensagem,
 definiu-se previamente o resultado esperado: a intenção correspondente
 que o chatbot deveria acionar; no caso das fórmulas de cortesia, o
 reconhecimento de qualquer saudação, agradecimento ou despedida; e, nas
@@ -1221,70 +1224,9 @@ saudação, filtrando cumprimentos no início de mensagens extensas,
 adicionando \textit{stopwords} institucionais e incorporando \textit{n}-gramas de
 caracteres para tolerância a erros de digitação --, além de ampliar as
 respostas específicas por serviço e conduzir um período de uso real com
-estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida
+estudantes do câmpus para analisar os indicadores consolidados no painel de controle. Em uma etapa seguinte, a partir desses indicadores, pretende-se organizar a base de conhecimento institucional dos serviços mais demandados e avaliar a incorporação de uma camada de RAG de forma complementar, mantendo o classificador como primeira etapa de interpretação das mensagens e usando o RAG para consultar documentos institucionais quando não houver resposta pré-definida, além de permitir ao usuário consultar o status e o parecer de demandas anteriores.
 
-\section{Referências}
-
-\bibliographystyle{sbc}
-\begin{thebibliography}{99}
-
-\bibitem[Antico et~al. 2024]{antico2024}
-ANTICO, Chiara; GIORDANO, Stefano; KOYUTURK, Cansu; OGNIBENE, Dimitri.
-Unimib Assistant: designing a student-friendly RAG-based chatbot for all
-their needs. In: \textbf{Italian Workshop on Artificial Intelligence for
-Human Machine Interaction (AIxHMI 2024)}, Bolzano, 2024. arXiv:2411.19554.
-Disponível em: \url{https://www.google.com/url?q=https://arxiv.org/abs/2411.19554&source=gmail&ust=1795993027734000&sa=E}. Acesso em: 12 out.
-2026.
-
-\bibitem[Balderas et~al. 2023]{balderas2023}
-BALDERAS, Antonio; GARCÍA-MENA, Roberto Fermín; HUERTA, Milagros; MORA,
-Néstor; DODERO, Juan Manuel. Chatbot for communicating with university
-students in emergency situation. \textbf{Heliyon}, v. 9, n. 9, e19517,
-2023. DOI: 10.1016/j.heliyon.2023.e19517.
-
-\bibitem[Bocklisch et~al. 2017]{bocklisch2017rasa}
-BOCKLISCH, Tom; FAULKNER, Joey; PAWLOWSKI, Nick; NICHOL, Alan. Rasa:
-Open Source Language Understanding and Dialogue Management. In:
-\textbf{NIPS Workshop on Conversational AI}, Long Beach, 2017.
-arXiv:1712.05181. Disponível em: \url{https://www.google.com/url?q=https://arxiv.org/abs/1712.05181&source=gmail&ust=1795993027734000&sa=E}.
-Acesso em: 27 nov. 2026.
-
-\bibitem[Brasil 2018]{brasil2018}
-BRASIL. \textbf{Lei n\textsuperscript{o} 13.709, de 14 de agosto de 2018}. Lei Geral de Proteção de Dados Pessoais (LGPD). Diário Oficial da União, Brasília, DF, 15 ago. 2018. Disponível em: \url{https://planalto.gov.br}. Acesso em: 16 nov. 2026.
-
-\bibitem[Filatro 2020]{filatro2020}
-FILATRO, Andrea Cristina. \textbf{Ciência de dados na educação}. São
-Paulo: Saraiva Uni, 2020.
-
-\bibitem[Flask 2026]{flask2026}
-FLASK. \textbf{Flask Documentation}. Pallets Projects. Disponível em:
-\url{https://www.google.com/url?q=https://flask.palletsprojects.com/&source=gmail&ust=1795993027734000&sa=E}. Acesso em: 22 set. 2026.
-
-\bibitem[IBM 2026]{ibm2026}
-IBM. \textbf{O que é processamento de linguagem natural?}. Disponível em:
-\url{https://www.google.com/url?q=https://www.ibm.com/br-pt/think/topics/natural-language-processing&source=gmail&ust=1795993027734000&sa=E}.
-Acesso em: 22 set. 2026.
-
-\bibitem[Santana et~al. 2021]{santana2021}
-SANTANA, Rafael; FERREIRA, Saulo; ROLIM, Vitor; MIRANDA, Péricles;
-NASCIMENTO, André; MELLO, Rafael Ferreira. A Chatbot to Support Basic
-Students Questions. In: \textbf{Proceedings of the IV Latin American
-Conference on Learning Analytics (LALA)}. CEUR Workshop Proceedings, Vol.
-3059, 2021.
-
-\bibitem[Santos et~al. 2024]{santos2024}
-SANTOS, João Gabriel Pozzobon dos; PAVARINI, Ariane Gentil da Silva;
-CHAGAS, Maykon; RAUTA, Caroline Reis Vieira Santos; INÁCIO, Andrei de
-Souza. Chatbot para Atendimento em uma Secretaria Acadêmica: Facilitando
-Comunicações por meio de Linguagem Simples. In: \textbf{Anais do XV
-Computer on the Beach}. Balneário Camboriú, SC, 2024. p. 369--373.
-
-\bibitem[Weizenbaum 1966]{weizenbaum1966}
-WEIZENBAUM, Joseph. ELIZA -- A computer program for the study of natural
-language communication between man and machine. \textbf{Communications of
-the ACM}, v. 9, n. 1, p. 36--45, 1966.
-
-\end{thebibliography}
+\bibliography{references}
 
 
 \end{multicols}
